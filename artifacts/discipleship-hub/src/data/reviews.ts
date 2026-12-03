@@ -196,7 +196,7 @@ export const reviewCategories: ReviewCategory[] = [
       {
         quote:
           "This revelation has increased my faith in God and boldness to continue preaching the gospel without fear or doubt. God bless the author of these articles.",
-        author: "Pastor Stanley, Kenya",
+        author: "Pastor James, Zambia",
       },
       {
         quote:

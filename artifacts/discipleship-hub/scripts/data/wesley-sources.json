@@ -1,0 +1,59 @@
+{
+ "edition": {
+  "title": "The Works of the Rev. John Wesley, M.A.",
+  "imprint": "Bristol: William Pine, 1771–1774",
+  "series": "Sermons on Several Occasions",
+  "published": 1771
+ },
+ "volumes": [
+  {
+   "volume": 1,
+   "transcription": { "gutenberg": 59743, "path": "5/9/7/4/59743/59743-0.txt", "file": "59743-0.txt", "sha256": "59280ad172bd7ffdc80e345845c2bbd794bb5e595b311b4ab94773b4b2c9db50" },
+   "scan": { "id": "worksofrevjohnwe1wesl", "title": "The works of the Rev. John Wesley, M.A., late fellow of Lincoln-College, Oxford, volume 1", "date": "1771", "library": "Duke University Libraries", "file": "worksofrevjohnwe1wesl_djvu.txt", "md5": "c823f3d0ca70b327de07644b6937321b" }
+  },
+  {
+   "volume": 2,
+   "transcription": { "gutenberg": 63452, "path": "6/3/4/5/63452/63452-0.txt", "file": "63452-0.txt", "sha256": "732320878cd92ee5192d7b1ce9f6daee14c015f17b1d89ddc775c8a5db196201" },
+   "scan": { "id": "worksofrevjohnwe2wesl", "title": "The works of the Rev. John Wesley, M.A., late fellow of Lincoln-College, Oxford, volume 2", "date": "1771", "library": "Duke University Libraries", "file": "worksofrevjohnwe2wesl_djvu.txt", "md5": "ff79fb54d6cdc218f75187330be9bbe1" }
+  },
+  {
+   "volume": 3,
+   "transcription": { "gutenberg": 63909, "path": "6/3/9/0/63909/63909-0.txt", "file": "63909-0.txt", "sha256": "608f9daebf53d62c1007b4837d47b0532dd8cd87e358cb28bdee0860cfbf8ab7" },
+   "scan": { "id": "worksofrevjohnwe3wesl", "title": "The works of the Rev. John Wesley, M.A., late fellow of Lincoln-College, Oxford, volume 3", "date": "1771", "library": "Duke University Libraries", "file": "worksofrevjohnwe3wesl_djvu.txt", "md5": "09e74ae693058094ba8a28e406e2bb79" }
+  },
+  {
+   "volume": 4,
+   "transcription": { "gutenberg": 68320, "path": "6/8/3/2/68320/68320-0.txt", "file": "68320-0.txt", "sha256": "ecadc4c1043c5f941c1969ab0e42b22d20ad91688c64798f0d98c11f21cbf0fc" },
+   "scan": { "id": "worksofrevjohnwe4wesl", "title": "The works of the Rev. John Wesley, M.A., late fellow of Lincoln-College, Oxford, volume 4", "date": "1771", "library": "Duke University Libraries", "file": "worksofrevjohnwe4wesl_djvu.txt", "md5": "007214bab0885c5d308efb332759ce67" }
+  }
+ ],
+ "supplements": [
+  {
+   "volume": 4, "sermon": 49, "missingPages": "35–39",
+   "why": "The Duke copy of volume 4 lacks pp. 35–39. Those pages are checked against Wesley's separate printing of the sermon by the same Bristol printer (ESTC T167445).",
+   "scan": { "id": "bim_eighteenth-century_the-cure-of-evil-speakin_wesley-john_1777", "title": "The cure of evil-speaking. A sermon on Matt. xviii. 15, 16, 17", "date": "1777", "imprint": "Bristol: printed by W. Pine, in Wine-Street, 1777", "estc": "T167445", "library": null, "file": "bim_eighteenth-century_the-cure-of-evil-speakin_wesley-john_1777_djvu.txt", "md5": "3645c63c2aebde2c4f10dc290127047f" }
+  }
+ ],
+ "later": {
+  "edition": {"title": "Sermons on Several Occasions", "imprint": "London: New Chapel, City-Road, 1788", "volumes": "5–8", "published": 1788, "numbering": "Thomas Jackson's edition of Wesley's Works (London, 1872), sermons 54–108"},
+  "transcription": {"publisher": "Christian Classics Ethereal Library", "page": "https://ccel.org/ccel/wesley/sermons", "url": "https://www.ccel.org/ccel/w/wesley/sermons/cache/sermons.txt", "basis": "the text of Thomas Jackson's edition (London, 1872)", "rights": "Public Domain", "file": "ccel-sermons.txt", "sha256": "883dd705fa14ee7bb70b14b03c85b021f3c1ed04212d93f0492708d852944784"},
+  "volumes": [
+   { "volume": 5, "sermons": [54, 66], "scans": [
+    {"id": "sermonsonseveral05wesliala", "title": "Sermons on several occasions, volume 5", "date": "1788", "library": "University of California Libraries", "file": "sermonsonseveral05wesliala_djvu.txt", "md5": "d1e469e7402fefeb942d3c4207848019"},
+    {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_5", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 5", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_5_djvu.txt", "md5": "8de526c68b23961564f63f360408592e"}
+   ] },
+   { "volume": 6, "sermons": [67, 80], "scans": [
+    {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_6", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 6", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_6_djvu.txt", "md5": "26c5d679e4f2fa098c0c1480b8be42dc"},
+    {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_6", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 6", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "ocr": {"by": "scripts/ocr-wesley-scan.py", "engine": "tesseract 5.5.0", "threshold": 40, "images": {"file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_6_jp2.zip", "md5": "faf0b8b003b9a3818cbfc4b0576134f2"}}, "file": "wesley-ocr/bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_6.tesseract.txt.gz", "md5": "a11527c5307126e4ded59623a6529b63"}
+   ] },
+   { "volume": 7, "sermons": [81, 94], "scans": [
+    {"id": "sermonsonseveral07wesliala", "title": "Sermons on several occasions, volume 7", "date": "1788", "library": "University of California Libraries", "file": "sermonsonseveral07wesliala_djvu.txt", "md5": "5d476fd460f4657e3a46170075de3cab"},
+    {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_7", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 7", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_7_djvu.txt", "md5": "343256cef0cc2de50f556a863f5c55b7"}
+   ] },
+   { "volume": 8, "sermons": [95, 108], "scans": [
+    {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 8", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8_djvu.txt", "md5": "c95864408c849bf6c7eaf6ebe478f791"},
+    {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 8", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "ocr": {"by": "scripts/ocr-wesley-scan.py", "engine": "tesseract 5.5.0", "threshold": 40, "images": {"file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8_jp2.zip", "md5": "a8f0cb58124afb60edf144197cd62e30"}}, "file": "wesley-ocr/bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8.tesseract.txt.gz", "md5": "635d0a91a0b41dbad0a81ee9db093842"}
+   ] }
+  ]
+ }
+}

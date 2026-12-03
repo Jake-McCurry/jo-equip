@@ -22,7 +22,7 @@ const carousels: Record<string, { label: string; items: CarouselEntry[] }> = {
       t("Discipleship", { page: "/discipleship" }),
       t("Evangelism", { page: "/evangelism-tools" }),
       t("Bible", { page: "/bible" }),
-      t("Topical Bible", { page: "/knowing-god" }),
+      t("Knowing God", { page: "/knowing-god" }),
       t("Holy Spirit", sub("growth", "ministry-holy-spirit")),
       t("Identity in Christ", sub("growth", "identity-in-christ")),
       t("Sermon Tools", { page: "/sermon-helps" }),

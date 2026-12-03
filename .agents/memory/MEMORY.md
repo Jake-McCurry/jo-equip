@@ -60,3 +60,12 @@
 - [Book conversion fidelity](book-conversion-fidelity.md) — Text coverage misses drawn blanks, diagram meaning, and table relationships; verify representative source layouts visually.
 - [Promises reader source](promises-reader-source.md) — Prepared corpus is separate from the existing eight-article collection; preserve printed wording and source-reference notes.
 - [Deployment test fixtures](deployment-test-fixtures.md) — Local uploads can mask missing inputs in Cloudflare builds; keep validation fixtures with the repository.
+- [Strong's word-study data](strongs-word-study-data.md) — Match KJV tags to displayed text at runtime; STEP uses NRSV numbering with [KJV] brackets; skip X/empty-Qere rows.
+- [Public-domain commentary sources](public-domain-commentary-sources.md) — Use CrossWire SWORD modules, not helloao copies (missing chapters); Barnes NT-only; skip borrowed SWORD intro records.
+- [Bible map sources](bible-map-sources.md) — OpenBible/Theographic/Natural Earth + AWS terrain (atlas style); tile-data defects and static atlas render pitfalls.
+- [Spurgeon sermon verification](spurgeon-sermon-verification.md) — CC0 markdown is a modernized edition; publish only scan-verified sermons via case-sensitive diff; IA uploader PDFs excluded.
+- [Wesley sermon sources](wesley-sermon-sources.md) — 1771 Works via Gutenberg + Duke scans (XLIX gap via 1777 pamphlet); later sermons via CCEL Jackson text vs 1788 scans.
+- [Whitefield/Maclaren sermon sources](whitefield-maclaren-sermon-sources.md) — thresholds, known exclusions, modern-licence findings; user prefers Bible tools over more sermons.
+- [Bible tools roadmap](bible-tools-roadmap.md) — user prefers Bible tools over more content; Nave's topical index deferred to a later list.
+- [Easton dictionary source](easton-dictionary-source.md) — SWORD zLD module; bare-number refs mislinked to Genesis; Æ in KJV; 1893 scan for spot-check.
+- [Bible reader tappable-text modes](bible-reader-inline-modes.md) — verse buttons are atomic inline boxes; alternate render modes must copy that box or the chapter reflows.

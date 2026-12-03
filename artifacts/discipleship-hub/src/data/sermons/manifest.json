@@ -1,0 +1,217 @@
+{
+ "files": {
+  "index": "5b1cfe3119"
+ },
+ "published": 480,
+ "preachers": {
+  "spurgeon": {
+   "counts": {
+    "checked": 3534,
+    "published": 281,
+    "rejected": {
+     "no scan of an original printing found": 2538,
+     "too little of the text matched the scan": 2,
+     "wording modernized": 713
+    },
+    "skippedHere": 0
+   },
+   "edition": {
+    "repository": "lyteword/chspurgeon-sermons",
+    "commit": "eeec6efe01edb6b80ef43a2e90aee2b816e018a9",
+    "sha256": "6f45da64d5390c38083d55fd8f5adb7785cb887af33b2fdfca08cf71b1ed013b"
+   },
+   "criteria": {
+    "minCoverage": 0.75,
+    "maxCasePer1000": 4,
+    "maxArchaicPer1000": 1
+   }
+  },
+  "wesley": {
+   "counts": {
+    "checked": 53,
+    "published": 53,
+    "rejected": {},
+    "skippedHere": 0
+   },
+   "edition": {
+    "title": "The Works of the Rev. John Wesley, M.A.",
+    "imprint": "Bristol: William Pine, 1771–1774",
+    "series": "Sermons on Several Occasions",
+    "published": 1771,
+    "transcriptions": [
+     {
+      "volume": 1,
+      "gutenberg": 59743,
+      "sha256": "59280ad172bd7ffdc80e345845c2bbd794bb5e595b311b4ab94773b4b2c9db50"
+     },
+     {
+      "volume": 2,
+      "gutenberg": 63452,
+      "sha256": "732320878cd92ee5192d7b1ce9f6daee14c015f17b1d89ddc775c8a5db196201"
+     },
+     {
+      "volume": 3,
+      "gutenberg": 63909,
+      "sha256": "608f9daebf53d62c1007b4837d47b0532dd8cd87e358cb28bdee0860cfbf8ab7"
+     },
+     {
+      "volume": 4,
+      "gutenberg": 68320,
+      "sha256": "ecadc4c1043c5f941c1969ab0e42b22d20ad91688c64798f0d98c11f21cbf0fc"
+     }
+    ]
+   },
+   "criteria": {
+    "minCoverage": 0.75,
+    "maxCasePer1000": 4,
+    "maxArchaicPer1000": 1
+   },
+   "later": {
+    "counts": {
+     "checked": 55,
+     "published": 51,
+     "rejected": {
+      "too little of the text matched the scan": 1,
+      "wording differs from the printing": 3
+     }
+    },
+    "edition": {
+     "title": "Sermons on Several Occasions",
+     "imprint": "London: New Chapel, City-Road, 1788",
+     "volumes": "5–8",
+     "published": 1788,
+     "numbering": "Thomas Jackson's edition of Wesley's Works (London, 1872), sermons 54–108"
+    },
+    "transcription": {
+     "publisher": "Christian Classics Ethereal Library",
+     "page": "https://ccel.org/ccel/wesley/sermons",
+     "url": "https://www.ccel.org/ccel/w/wesley/sermons/cache/sermons.txt",
+     "sha256": "883dd705fa14ee7bb70b14b03c85b021f3c1ed04212d93f0492708d852944784"
+    },
+    "scans": [
+     {
+      "volume": 5,
+      "id": "sermonsonseveral05wesliala",
+      "library": "University of California Libraries"
+     },
+     {
+      "volume": 5,
+      "id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_5",
+      "library": "Eighteenth Century microfilm (ESTC T17802)"
+     },
+     {
+      "volume": 6,
+      "id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_6",
+      "library": "Eighteenth Century microfilm (ESTC T17802)"
+     },
+     {
+      "volume": 7,
+      "id": "sermonsonseveral07wesliala",
+      "library": "University of California Libraries"
+     },
+     {
+      "volume": 7,
+      "id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_7",
+      "library": "Eighteenth Century microfilm (ESTC T17802)"
+     },
+     {
+      "volume": 8,
+      "id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8",
+      "library": "Eighteenth Century microfilm (ESTC T17802)"
+     }
+    ],
+    "criteria": {
+     "minCoverage": 0.75,
+     "maxDivineCapitalsPer1000": 1,
+     "maxArchaicPer1000": 1
+    }
+   }
+  },
+  "whitefield": {
+   "counts": {
+    "checked": 59,
+    "published": 58,
+    "rejected": 0,
+    "skippedHere": 1
+   },
+   "edition": {
+    "title": "The Works of the Reverend George Whitefield, M.A.",
+    "imprint": "London: Edward and Charles Dilly, 1771–1772",
+    "series": "Works of George Whitefield",
+    "published": 1772,
+    "volumes": "5–6",
+    "note": "Volumes 5 and 6 (1772) contain all 59 of Whitefield's sermons; volumes 1–4 hold his life, letters and tracts.",
+    "transcriptions": [
+     {
+      "volume": 5,
+      "gutenberg": 77034,
+      "sha256": "27a33851ca5b4b7a437c8a20e3cedda69cacd9aa843e4bede872e87d63a6b8b1"
+     },
+     {
+      "volume": 6,
+      "gutenberg": 77041,
+      "sha256": "171e89037fbc59f0645324be5a4836d8ca5f9e67b3028e4d402e70c13e620220"
+     }
+    ],
+    "scans": [
+     {
+      "volume": 5,
+      "id": "worksofreverendg05whit",
+      "library": "Princeton Theological Seminary Library"
+     },
+     {
+      "volume": 6,
+      "id": "worksofreverendg06whit",
+      "library": "Princeton Theological Seminary Library"
+     }
+    ]
+   },
+   "criteria": {
+    "minCoverage": 0.75,
+    "maxCasePer1000": 4,
+    "maxArchaicPer1000": 1
+   }
+  },
+  "maclaren": {
+   "counts": {
+    "checked": 38,
+    "published": 37,
+    "rejected": 1,
+    "skippedHere": 0
+   },
+   "edition": {
+    "title": "Expositions of Holy Scripture: The Book of Psalms I. to XLIX.",
+    "imprint": "London: Hodder and Stoughton, 1908",
+    "series": "Expositions of Holy Scripture",
+    "published": 1908,
+    "note": "Maclaren's sermons as he revised them for his Expositions of Holy Scripture (1904–1910). Only the first Psalms volume is published here so far.",
+    "transcriptions": [
+     {
+      "part": "Psalms I. to XLIX.",
+      "gutenberg": 7925,
+      "sha256": "ca79e0cc06ef8dda8f7e139539f6db4e6782d3e0d5a6ebf94773b74b88e37c32"
+     }
+    ],
+    "scans": [
+     {
+      "part": "Psalms I. to XLIX.",
+      "id": "expositionsofhol11macl",
+      "library": "University of Toronto (Victoria College)"
+     }
+    ]
+   },
+   "criteria": {
+    "minCoverage": 0.98,
+    "maxCasePer1000": 4,
+    "maxArchaicPer1000": 1
+   },
+   "rejected": [
+    {
+     "title": "The Portrait of the Bride",
+     "coverage": 0.903,
+     "reason": "wording differs from the printing"
+    }
+   ]
+  }
+ }
+}

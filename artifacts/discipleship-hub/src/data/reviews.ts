@@ -1,6 +1,7 @@
 /* Review quotes for /reviews, sourced from user-provided docx files (July 2026). */
 
 export interface Review {
+  /** Paragraphs separated by a blank line (\n\n). */
   quote: string;
   author: string;
 }
@@ -195,7 +196,7 @@ export const reviewCategories: ReviewCategory[] = [
       {
         quote:
           "This revelation has increased my faith in God and boldness to continue preaching the gospel without fear or doubt. God bless the author of these articles.",
-        author: "Pastor Stanley, Kenya",
+        author: "Pastor James, Zambia",
       },
       {
         quote:
@@ -266,8 +267,15 @@ export const reviewCategories: ReviewCategory[] = [
       },
       {
         quote:
-          "After college I started preaching Jesus in open air, home cells and fellowships, and I started a church. Then through my phone God showed me the JO APP and I started to read the word of God and apply it in my heart as well as teaching it to others. Your teaching has made a lot of souls come to Jesus in both Malawi and Mozambique. This App has helped me to be grounded in the word of God. I preach to thousands of people every Sunday. I have about 200 to 300 churches both in Malawi and Mozambique, teaching 600 pastors. I started already translating the articles into the Chichewa and Sena Languages by making some tracts and sharing them with people.",
-        author: "Pastor Stanley, Malawi",
+          [
+            "After finishing my studies I began sharing Jesus in open-air gatherings, home groups, and small fellowships, and I started a church. At that time I was not well grounded in the Word of God, but I kept preaching across the region and planted many churches.",
+            "Then, through my phone, God led me to the JO App. I began reading the Word and applying it in my own heart while teaching others. Now many people are coming to the Lord through the messages from the JO App. God is using me mightily through this App, and it has greatly encouraged me in my ministry.",
+            "The App has helped me become grounded in the Word of God. I preach to large crowds every Sunday. I now oversee roughly 200 churches and am training about 500 pastors.",
+            "Thank you, Pastor Jonathan, for all your encouragement! I have completed the New Life 365 Series, printed the materials from the JO App, and have also printed books that I read and teach to others.",
+            "I have already started translating the articles into local languages, turning them into simple tracts and sharing them with the people.",
+            "Thanks again for all you’ve done to encourage and equip me.",
+          ].join("\n\n"),
+        author: "Pastor James, Zambia",
       },
       {
         quote:

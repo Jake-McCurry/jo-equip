@@ -1305,7 +1305,7 @@
    },
    "internalCoverage": 1.0,
    "internalMissingSample": [],
-   "independentCoverage": 0.96533,
+   "independentCoverage": 0.96547,
    "independentMissingSample": [
     "obanucearexraordnary",
     "eeecvenroduconnwness",
@@ -1410,7 +1410,7 @@
     "LucidBooks",
     "TikTok"
    ],
-   "words": 44012,
+   "words": 44008,
    "chapters": [
     {
      "slug": "endorsements",

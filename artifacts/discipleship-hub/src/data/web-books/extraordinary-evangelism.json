@@ -2,7 +2,7 @@
 "id": "extraordinary-evangelism",
 "source": "public/books/extraordinary-evangelism.pdf",
 "sourcePages": 261,
-"sourceSha256": "d311341ab9dc9bb5ad404edbd11d470d673b0b11cd5e6f128c6087336c6b4c79",
+"sourceSha256": "82b1f790d3e36c01402c2597f2a054db1849e552e52c9209ef675c06f2c8fe91",
 "frontMatter": [],
 "chapters": [
 {
@@ -6112,7 +6112,7 @@
 },
 {
 "t": "p",
-"html": "“The discipleship booklet has transformed my life and my understanding about what it is to live for Christ and trust His Word. The Adventure of Living with Jesus discipleship booklet is a real treasure for me!” —Pastor Assah, Togo “My name is Pastor Stanley Fachi in Malawi. The JO App has helped me be grounded in the"
+"html": "“The discipleship booklet has transformed my life and my understanding about what it is to live for Christ and trust His Word. The Adventure of Living with Jesus discipleship booklet is a real treasure for me!” —Pastor Assah, Togo “My name is Pastor James in Zambia. The JO App has helped me become grounded in the"
 },
 {
 "t": "p",
@@ -6124,7 +6124,7 @@
 },
 {
 "t": "p",
-"html": "Word of God. I preach to thousands of people every Sunday and also teach about 600 pastors in Malawi and Mozambique. I have printed everything on the JO App, and I have started already making some tracts and sharing them with people. Thanks again for all you’ve done to encourage and equip me.” —Pastor Stanley Fachi, Malawi"
+"html": "Word of God. I preach to large crowds every Sunday. I now oversee roughly 200 churches and am training about 500 pastors. I have printed the materials from the JO App and have started translating the articles into local languages. Thanks again for all you’ve done to encourage and equip me.” —Pastor James, Zambia"
 },
 {
 "t": "h2",
@@ -7201,8 +7201,8 @@
 ],
 "audit": {
 "internalCoverage": 1.0,
-"independentCoverage": 0.96533,
+"independentCoverage": 0.96547,
 "figures": 3,
-"words": 44012
+"words": 44008
 }
 }

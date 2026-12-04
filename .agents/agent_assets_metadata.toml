@@ -567,3 +567,17 @@ mtime_ms = 1792095328091
 storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/b29f8c06-a929-4e74-80b3-00d6edc96e03/7e8d4136-c7bf-449a-ac94-c77f1aa1210e"
 storage_version_token = "1792095340138999"
 content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+[[outputs]]
+id = "EStLPxJmvJ3S4GtCuzgr5"
+uri = "file://attached_assets/Church_Resources_SEO_copy_revised.docx"
+type = "word_document"
+title = "Church Resources – revised SEO copy"
+description = "Trimmed, de-stuffed version of the SEO team's Church Resources page copy with FAQs and internal links."
+logical_id = "4563266f-fc12-41a8-aeb6-a28f73a825ea"
+content_hash = "sha256:457440d0e1847a74e3d29b90f2ef5b1b6a07dac2462f85c01ef51996d3a374e3"
+size = 5309
+mtime_ms = 1796416840031
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/4563266f-fc12-41a8-aeb6-a28f73a825ea/e58974ca-a38d-4944-98dc-3ff08f4c05aa"
+storage_version_token = "1796416849213512"
+content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

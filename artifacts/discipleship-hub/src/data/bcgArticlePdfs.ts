@@ -17,7 +17,7 @@ export const bcgArticlePdfs: Record<string, BcgArticlePdfMeta> = {
   "a-hope-filled-church": { bytes: 542830 },
   "a-jesusonline-equipped-church": { bytes: 646114 },
   "a-love-demonstrating-relational-church": { bytes: 596932 },
-  "a-model-church": { bytes: 125973 },
+  "a-model-church": { bytes: 125972 },
   "a-spirit-dependent-church": { bytes: 532663 },
   "a-total-life-discipleship-church": { bytes: 690543 },
   "a-transformational-teaching-church": { bytes: 482522 },

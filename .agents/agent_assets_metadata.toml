@@ -581,3 +581,17 @@ mtime_ms = 1796416840031
 storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/4563266f-fc12-41a8-aeb6-a28f73a825ea/e58974ca-a38d-4944-98dc-3ff08f4c05aa"
 storage_version_token = "1796416849213512"
 content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+[[outputs]]
+id = "-mfCouGrPSdLKFMWueBVd"
+uri = "file://attached_assets/Knowing_God_Topic_List.docx"
+type = "word_document"
+title = "Knowing God — Topic List"
+description = "All 649 Knowing God topics (A–Z, with passage counts and book pages), plus the 124 cross-reference entries and where they point."
+logical_id = "94ce6180-39c9-4382-8a58-d91c656176ca"
+content_hash = "sha256:71bd8c7fb1dd5202f6152ff899152862a6e1d411b9c23f2e60945a6320d85e6b"
+size = 30212
+mtime_ms = 1796420399263
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/94ce6180-39c9-4382-8a58-d91c656176ca/fef669e2-c7ed-4c29-9c75-ae45fb75ded8"
+storage_version_token = "1796420410283634"
+content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

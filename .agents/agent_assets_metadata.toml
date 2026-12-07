@@ -609,3 +609,17 @@ mtime_ms = 1796687507356
 storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/eab958b1-5b56-437a-93dd-b7877f41dee5/5222179b-dec0-4c5a-aa6d-67afb24a4b09"
 storage_version_token = "1796687511649356"
 content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+[[outputs]]
+id = "vgRkNJ84BNtfmewwTKiyt"
+uri = "file://attached_assets/Knowing_God_Topics_with_Scripture.xlsx"
+type = "table"
+title = "Knowing God — Topics with Scripture (spreadsheet)"
+description = "649 topics, one per row: Topic, Definition, Scripture Citations, Additional Scripture, See Also, Passage Count. Filterable and sortable."
+logical_id = "943a2660-73a9-46c4-8ac1-d7a1656063d9"
+content_hash = "sha256:c82beebdcf02f9c248a7b9a23a09f8795e552e00c4e5c4905eb1f922ecae7011"
+size = 201476
+mtime_ms = 1796687684352
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/943a2660-73a9-46c4-8ac1-d7a1656063d9/6c6c24cf-9600-4ee8-8a6f-5d140d2838d6"
+storage_version_token = "1796687688178725"
+content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

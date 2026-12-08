@@ -38,13 +38,15 @@ Method (deterministic; standard library only), the same as verify-sermons.py:
 Later sermons (the "later" section of wesley-sources.json): the sermons Wesley
 first printed in the Arminian Magazine and collected in volumes 5-8 of Sermons
 on Several Occasions (London, 1788), numbered 54-108 as in Thomas Jackson's
-edition. No transcription of the 1788 printing exists; the transcription is
-the Christian Classics Ethereal Library's public-domain plain text, which gives
-the text of Jackson's 1872 edition. Each sermon is aligned with the OCR of a
-scan of its 1788 volume, as above, with these differences:
+edition, and volume 9 (London: G. Story, 1800), printed after Wesley's death,
+which holds Jackson's 109-114 and 116-126. No transcription of these printings
+exists; the transcription is the Christian Classics Ethereal Library's
+public-domain plain text, which gives the text of Jackson's 1872 edition. Each
+sermon is aligned with the OCR of a scan of its own volume (1788 or 1800), as
+above, with these differences:
  - Jackson's bracketed editor's notes ("[The following is Dryden's
    translation ... -- EDIT.]") are removed first; they are not Wesley's.
- - The 1788 printing capitalizes many nouns ("Eternity", "Duration") and
+ - The 1788 and 1800 printings capitalize many nouns ("Eternity", "Duration") and
    Jackson standardized capitalization, so case differences cannot separate a
    modernized text from typography. They are reported, not used to decide.
    What is used is the modernization the Spurgeon check looks for: a pronoun
@@ -210,7 +212,7 @@ def check_with_supplement(words, primary, sup, ocr_dir):
     info = {"source": sup["scan"]["id"], "pages": sup["missingPages"], "fromWord": a, "toWord": b, "coverage": round(gap["equal"] / gap["n"], 3)}
     return rates(have, gap), info
 
-# ---------- later sermons (1788 volumes 5-8; CCEL transcription of Jackson's 1872 text) ----------
+# ---------- later sermons (1788 volumes 5-8, 1800 volume 9; CCEL transcription of Jackson's 1872 text) ----------
 # Shared with scripts/lib/wesley-sermons.mjs (splitLaterSermons, laterSermonWords).
 LATER_HEADING = re.compile(r"^Sermon (\d+)\b")
 LATER_END = re.compile(r"^ {5}_{10,}")
@@ -284,6 +286,11 @@ def later_differences(words, starts, ot, idx):
     k = 1000 / len(words)
     return round(divine * k, 2), round(archaic * k, 2)
 
+def volume_numbers(vol):
+    """Jackson's numbers of the sermons in a volume: "numbers" when the run has gaps, else the "sermons" range."""
+    first, last = vol["sermons"]
+    return vol.get("numbers") or list(range(first, last + 1))
+
 def scan_key(s):
     """File stem of a scan's OCR text in <src>/ocr/: the item id, plus ".tesseract" for a re-read."""
     return s["id"] + (".tesseract" if "ocr" in s else "")
@@ -308,8 +315,7 @@ def verify_later(src, later):
             scans[scan_key(s)] = (ot, idx)
     verified, reasons, checked = [], collections.Counter(), 0
     for vol in later["volumes"]:
-        first, last = vol["sermons"]
-        for n in range(first, last + 1):
+        for n in volume_numbers(vol):
             checked += 1
             raw, starts = later_tokens(chunks[n])
             words = [fold(w) for w in raw]

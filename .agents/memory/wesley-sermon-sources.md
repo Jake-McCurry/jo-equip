@@ -13,7 +13,8 @@ description: Why Wesley (not Moody/Edwards), where the 1771 text and scans come 
 **Why:** the ministry publishes only sermons whose wording matches an original-printing scan.
 **How to apply:** when adding another preacher, keep a separate verifier + pinned sources file so the Spurgeon pipeline stays untouched.
 
-## Later sermons (54–108, 1788 vols 5–8)
+## Later sermons (54–108, 1788 vols 5–8; 109–126, 1800 vol 9)
+- Vol 9 (London: G. Story, 1800, posthumous) holds Jackson 109–114 and 116–126; Jackson 115 is not in it. Pages show 1800, not 1788.
 - No transcription of the 1788 printing or Arminian Magazine exists; CCEL `sermons.txt` (Jackson 1872 text, "Rights: Public Domain") is the transcription, checked against 1788 scans (UCLA vols 5, 7; ESTC T17802 microfilm for all four — UCLA 6/8 are dark). Gutenberg Works vols 5–16 have no sermons.
 - 1788 print capitalizes nouns and Jackson normalizes, so the 1771 case criterion is unusable; the later check gates on raised divine-pronoun capitals and one-for-one archaic→modern swaps instead. The 1771 "archaic" rule flags microfilm OCR noise.
 - No other viewable scan of 1788 vols 6/8 exists (IA, HathiTrust — same UCLA copy lacks v.6/v.8 — Google Books metadata-only, ECCO-TCP; searched Nov 2026). The 1804 Dublin "sixth edition" on IA is a reprint, not usable.

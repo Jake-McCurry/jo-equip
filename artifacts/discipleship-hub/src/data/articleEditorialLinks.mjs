@@ -1,6 +1,6 @@
 // Web-only editorial links. Keep generated manuscripts and downloadable PDFs
 // unchanged; scope each link to the exact article and sentence approved.
-export const fruitOfTheSpiritHref = "/categories/growth/ministry-holy-spirit/the-fruit-of-the-spirit";
+export const fruitOfTheSpiritHref = "/categories/growth/bb-walking-spirit/the-fruit-of-the-spirit";
 
 export const fruitOfTheSpiritLinks = [
   ["forever-loved-jesus-life-of-love", "lesson-8-jesus-is-the-vine", "Fruit of the Spirit", "Fruit of the Spirit is God’s nature expressing itself through us."],

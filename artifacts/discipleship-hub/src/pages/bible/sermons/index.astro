@@ -18,7 +18,9 @@ for (const s of [...sermons].filter(s => s.refs.length).sort((a, b) => a.refs[0]
 const books = [...byBook].map(([b, list]) => ({ name: bookName(b), list }));
 const multiText = sermons.filter(s => !s.refs.length);
 const refLabel = (s: Sermon) => s.refs.map(([f, t]) => refText(f, t)).join("; ");
-const year = (s: Sermon) => (s.date ? s.date.slice(0, 4) : String(s.published));
+// Undated printings show no year.
+const year = (s: Sermon) => (s.date ? s.date.slice(0, 4) : s.published ? String(s.published) : "");
+const withYear = (s: Sermon) => (year(s) ? ` · ${year(s)}` : "");
 
 const byPreacher = (Object.keys(PREACHERS) as PreacherId[]).map(id => ({ id, ...PREACHERS[id], list: sermonsBy(id) }));
 const names = byPreacher.map(p => p.name);
@@ -54,7 +56,7 @@ const otCount = sermons.filter(s => s.refs.length && s.refs[0][0] < 40e6).length
             {b.list.map(s => (
               <li>
                 <a href={join(`/bible/sermons/${s.slug}`)}>{s.title}</a>
-                <small>{PREACHERS[s.preacher].name} · {refLabel(s)} · No. {s.number} · {year(s)}</small>
+                <small>{PREACHERS[s.preacher].name} · {refLabel(s)} · No. {s.number}{withYear(s)}</small>
               </li>
             ))}
           </ul>
@@ -64,7 +66,7 @@ const otCount = sermons.filter(s => s.refs.length && s.refs[0][0] < 40e6).length
         <>
           <h3 id="several-texts">Sermons on several texts</h3>
           <ul class="srm-list">
-            {multiText.map(s => <li><a href={join(`/bible/sermons/${s.slug}`)}>{s.title}</a><small>{PREACHERS[s.preacher].name} · No. {s.number} · {year(s)}</small></li>)}
+            {multiText.map(s => <li><a href={join(`/bible/sermons/${s.slug}`)}>{s.title}</a><small>{PREACHERS[s.preacher].name} · No. {s.number}{withYear(s)}</small></li>)}
           </ul>
         </>
       )}
@@ -82,7 +84,7 @@ const otCount = sermons.filter(s => s.refs.length && s.refs[0][0] < 40e6).length
               {p.list.map(s => (
                 <li>
                   <a href={join(`/bible/sermons/${s.slug}`)}>No. {s.number}: {s.title}</a>
-                  <small>{refLabel(s) || "Several texts"} · {year(s)}</small>
+                  <small>{refLabel(s) || "Several texts"}{withYear(s)}</small>
                 </li>
               ))}
             </ul>

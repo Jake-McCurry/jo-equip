@@ -5,8 +5,8 @@
   "maxCasePer1000": 4.0,
   "maxArchaicPer1000": 1.0
  },
- "checked": 38,
- "rejected": 1,
+ "checked": 81,
+ "rejected": 2,
  "verified": [
   {
    "volume": 1,
@@ -377,6 +377,426 @@
    "coverage": 0.994,
    "case": 0.0,
    "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 1,
+   "title": "DAVID'S CRY FOR PARDON",
+   "words": 4594,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.993,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 2,
+   "title": "DAVID'S CRY FOR PURITY",
+   "words": 5019,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.99,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 3,
+   "title": "FEAR AND FAITH",
+   "words": 2951,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.994,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 4,
+   "title": "A SONG OF DELIVERANCE",
+   "words": 2436,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 5,
+   "title": "THE FIXED HEART",
+   "words": 2371,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.997,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 6,
+   "title": "WAITING AND SINGING",
+   "words": 3705,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.998,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 7,
+   "title": "SILENCE TO GOD",
+   "words": 2375,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.993,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 8,
+   "title": "THIRST AND SATISFACTION",
+   "words": 3051,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.989,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 9,
+   "title": "SIN OVERCOMING AND OVERCOME",
+   "words": 3294,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.991,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 10,
+   "title": "THE BURDEN-BEARING GOD",
+   "words": 2236,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.997,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 11,
+   "title": "REASONABLE RAPTURE",
+   "words": 2548,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 12,
+   "title": "NEARNESS TO GOD THE KEY TO LIFE'S PUZZLE",
+   "words": 2117,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.997,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 13,
+   "title": "MEMORY, HOPE, AND EFFORT",
+   "words": 2555,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 14,
+   "title": "SPARROWS AND ALTARS",
+   "words": 2327,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.996,
+   "case": 0.43,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 15,
+   "title": "HAPPY PILGRIMS",
+   "words": 2897,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.994,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 16,
+   "title": "BLESSED TRUST",
+   "words": 2916,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.997,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 17,
+   "title": "'THE BRIDAL OF THE EARTH AND SKY'",
+   "words": 3452,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.994,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 18,
+   "title": "A SHEAF OF PRAYER ARROWS",
+   "words": 3414,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.997,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 19,
+   "title": "CONTINUAL SUNSHINE",
+   "words": 2334,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.993,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 20,
+   "title": "THE CRY OF THE MORTAL TO THE UNDYING",
+   "words": 2328,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 21,
+   "title": "THE SHELTERING WING",
+   "words": 2765,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.992,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 22,
+   "title": "THE HABITATION OF THE SOUL",
+   "words": 2607,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.994,
+   "case": 0.0,
+   "archaic": 0.38
+  },
+  {
+   "volume": 2,
+   "position": 23,
+   "title": "THE ANSWER TO TRUST",
+   "words": 2835,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.991,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 24,
+   "title": "WHAT GOD WILL DO FOR US",
+   "words": 2506,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 25,
+   "title": "FORGIVENESS AND RETRIBUTION",
+   "words": 2850,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 27,
+   "title": "GOD'S PROMISES TESTS",
+   "words": 2084,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.992,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 28,
+   "title": "SOLDIER PRIESTS",
+   "words": 5101,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.998,
+   "case": 0.2,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 29,
+   "title": "GOD AND THE GODLY",
+   "words": 3087,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.997,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 30,
+   "title": "EXPERIENCE, RESOLVE, AND HOPE",
+   "words": 2514,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.984,
+   "case": 0.4,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 31,
+   "title": "REQUITING GOD",
+   "words": 2680,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.989,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 32,
+   "title": "A CLEANSED WAY",
+   "words": 3562,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 33,
+   "title": "LIFE HID AND NOT HID",
+   "words": 2501,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.994,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 34,
+   "title": "A STRANGER IN THE EARTH",
+   "words": 2117,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.993,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 35,
+   "title": "'TIME FOR THEE TO WORK'",
+   "words": 7343,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.993,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 36,
+   "title": "SUBMISSION AND PEACE",
+   "words": 1764,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.993,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 37,
+   "title": "LOOKING TO THE HILLS",
+   "words": 2331,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.994,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 38,
+   "title": "MOUNTAINS ROUND MOUNT ZION",
+   "words": 1909,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.991,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 39,
+   "title": "THE CHARGE OF THE WATCHERS IN THE TEMPLE",
+   "words": 3509,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.992,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 40,
+   "title": "GOD'S SCRUTINY LONGED FOR",
+   "words": 2867,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.995,
+   "case": 0.35,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 41,
+   "title": "THE INCENSE OF PRAYER",
+   "words": 2348,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.993,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 42,
+   "title": "THE PRAYER OF PRAYERS",
+   "words": 2915,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.989,
+   "case": 0.0,
+   "archaic": 0.0
+  },
+  {
+   "volume": 2,
+   "position": 43,
+   "title": "THE SATISFIER OF ALL DESIRES",
+   "words": 2482,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.996,
+   "case": 0.0,
+   "archaic": 0.0
   }
  ],
  "rejectedSermons": [
@@ -387,6 +807,17 @@
    "words": 3245,
    "source": "expositionsofhol11macl",
    "coverage": 0.903,
+   "case": 0.0,
+   "archaic": 0.0,
+   "reason": "wording differs from the printing"
+  },
+  {
+   "volume": 2,
+   "position": 26,
+   "title": "INVIOLABLE MESSIAHS AND PROPHETS",
+   "words": 1927,
+   "source": "expositionsofhol41macl",
+   "coverage": 0.979,
    "case": 0.0,
    "archaic": 0.0,
    "reason": "wording differs from the printing"

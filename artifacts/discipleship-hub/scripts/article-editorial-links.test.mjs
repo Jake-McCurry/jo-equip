@@ -34,7 +34,7 @@ test("all ten screenshot links preserve wording and change only the requested oc
 });
 
 test("destination exists and source drift cannot silently omit or duplicate links", () => {
-  articleFor("ministry-holy-spirit", "the-fruit-of-the-spirit");
+  articleFor("bb-walking-spirit", "the-fruit-of-the-spirit");
   const [subId, id, , sentence] = fruitOfTheSpiritLinks[0];
   const original = articleFor(subId, id);
   assert.throws(() => applyArticleEditorialLinks({ ...original, blocks: [] }), /found 0/);

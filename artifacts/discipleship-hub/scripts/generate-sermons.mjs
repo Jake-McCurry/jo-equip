@@ -21,7 +21,7 @@ import { decodeHTML } from "entities";
 import { BOOKS as CATALOG, canonicalBook } from "../worker/bible-catalog.js";
 import { BOOKS, bookIndexOfAbbr, code, decode, validRange } from "./lib/scripture-refs.mjs";
 import { contentsRef, maclarenWords, parseMaclaren, splitMaclaren } from "./lib/maclaren-sermons.mjs";
-import { modernRef as whitefieldRef, parseWhitefield, splitSermons as splitWhitefield, sermonWords as whitefieldWords } from "./lib/whitefield-sermons.mjs";
+import { modernRef as whitefieldRef, parseWhitefield, psalterVerses, splitSermons as splitWhitefield, sermonWords as whitefieldWords } from "./lib/whitefield-sermons.mjs";
 import { laterSermonWords, modernRef, parseLaterSermon, parseSermon, sermonWords, splitLaterSermons, splitSermons, titleCase, volumeFootnotes } from "./lib/wesley-sermons.mjs";
 
 const src = process.argv[2];
@@ -76,8 +76,10 @@ const versesOf = (from, to) => {
 };
 const words = s => (s.toLowerCase().match(/[a-z]+/g) ?? []);
 /** Share of the quoted words that appear, in order, in the KJV text of the references. */
-function kjvAgreement(quote, refs) {
-  const a = words(quote), b = words(refs.flatMap(([f, t]) => versesOf(f, t)).map(c => kjv.get(c)).join(" "));
+const kjvAgreement = (quote, refs) => textAgreement(quote, refs.flatMap(([f, t]) => versesOf(f, t)).map(c => kjv.get(c)).join(" "));
+/** Share of the quoted words that appear, in order, in `text`. */
+function textAgreement(quote, text) {
+  const a = words(quote), b = words(text);
   if (!a.length || !b.length) return 0;
   let prev = new Uint16Array(b.length + 1);
   for (let i = 1; i <= a.length; i++) {
@@ -259,6 +261,21 @@ function printedDate(occasion) {
   const m = occasion && new RegExp(`(${MONTH_NAMES.join("|")}) (\\d{1,2}), (1[67]\\d\\d)`).exec(occasion);
   return m ? `${m[3]}-${String(MONTH_NAMES.indexOf(m[1]) + 1).padStart(2, "0")}-${m[2].padStart(2, "0")}` : null;
 }
+/**
+ * Texts quoted from another version (the Prayer Book Psalter), each checked against a pinned copy of that version
+ * instead of the KJV. The passage is committed in the sources file so the tests can check quotes offline.
+ */
+function pinnedTextVersions(dir, list, sourcesFile) {
+  const out = new Map();
+  for (const tv of list ?? []) {
+    const buf = fs.readFileSync(path.join(src, dir, tv.source.file));
+    if (sha(buf) !== tv.source.sha256) fail(`${tv.source.file} digest changed (${sha(buf)}). Review it before updating ${sourcesFile}.`);
+    const passage = psalterVerses(buf.toString("utf8"), tv.psalm, tv.verses);
+    if (words(passage).join(" ") !== words(tv.text).join(" ")) fail(`Sermon ${tv.sermon}: the committed ${tv.version} text in ${sourcesFile} differs from ${tv.source.file}: "${passage}"`);
+    out.set(tv.sermon, tv);
+  }
+  return out;
+}
 const wesleySupplements = new Map((wesleySources.supplements ?? []).map(x => [`${x.volume}/${x.sermon}`, x]));
 const wesley = [];
 const wesleyProblems = [];
@@ -303,16 +320,21 @@ for (const v of wesleyVerification.verified) {
   });
   bodies.set(slug, p.blocks);
 }
-// ---------- John Wesley: later sermons (Sermons on Several Occasions, London 1788, vols 5–8) ----------
+// ---------- John Wesley: later sermons (Sermons on Several Occasions, London 1788, vols 5–8, and vol 9, 1800) ----------
 const later = wesleySources.later;
 const laterVerification = wesleyVerification.later;
 const laterBuf = fs.readFileSync(path.join(src, "wesley", later.transcription.file));
 if (sha(laterBuf) !== later.transcription.sha256) fail(`${later.transcription.file} digest changed (${sha(laterBuf)}). Re-run verify-wesley-sermons.py after reviewing the new source.`);
 const laterChunks = splitLaterSermons(laterBuf.toString("utf8"));
 const laterScans = new Map(later.volumes.flatMap(v => v.scans.map(s => [s.id, { ...s, volume: v.volume }])));
+// Volume 9 (London: G. Story, 1800) was printed after Wesley's death; its year is its own.
+const laterVolumes = new Map(later.volumes.map(v => [v.volume, v]));
+const laterYear = volume => laterVolumes.get(volume)?.published ?? later.edition.published;
 // "Will the Lord absent himself for ever? And will he be no more entreated?" (KJV: "cast off for ever ... favourable no more")
 const LATER_TEXT_VERSIONS = { 86: "Book of Common Prayer Psalter" };
-const LATER_NOTE = "Text of Thomas Jackson’s edition of Wesley’s Works (1872), whose numbering this sermon follows; its wording was checked against the 1788 printing.";
+// Sermon 121 quotes the Psalter too, far enough from the KJV that it is checked against the pinned Psalter.
+const laterPinnedVersions = pinnedTextVersions("wesley", later.textVersions, "wesley-sources.json");
+const laterNote = volume => `Text of Thomas Jackson’s edition of Wesley’s Works (1872), whose numbering this sermon follows; its wording was checked against the ${laterYear(volume)} printing.`;
 // Typing errors in the transcription, corrected to the 1788 printing (each tied to the pinned re-read OCR).
 const laterCorrections = JSON.parse(fs.readFileSync(at("scripts/data/wesley-corrections.json"), "utf8")).corrections;
 const correctLater = (number, blocks) => {
@@ -334,15 +356,16 @@ for (const v of laterVerification.verified) {
   const p = parseLaterSermon(v.number, chunk);
   const refs = parseRefLine(p.refLine.replace(/^Jam\./, "James").replace(/^((?:[1-3] )?[A-Za-z]+)\.(?= )/, "$1"));
   if (!refs) { wesleyProblems.push(`Wesley ${v.number}: unparsed reference "${p.refLine}"`); continue; }
-  const textVersion = LATER_TEXT_VERSIONS[v.number];
-  const agreement = kjvAgreement(p.quote, refs);
-  if (agreement < (textVersion ? TEXT_VERSION_FLOOR : 0.8)) { wesleyProblems.push(`Wesley ${v.number}: text "${p.quote.slice(0, 60)}" does not match KJV ${p.refLine} (${agreement.toFixed(2)})`); continue; }
+  const pinned = laterPinnedVersions.get(v.number);
+  const textVersion = pinned?.version ?? LATER_TEXT_VERSIONS[v.number];
+  const agreement = pinned ? textAgreement(p.quote, pinned.text) : kjvAgreement(p.quote, refs);
+  if (agreement < (pinned ? pinned.minAgreement : textVersion ? TEXT_VERSION_FLOOR : 0.8)) { wesleyProblems.push(`Wesley ${v.number}: text "${p.quote.slice(0, 60)}" does not match ${pinned ? pinned.version : "KJV"} ${p.refLine} (${agreement.toFixed(2)})`); continue; }
   const slug = `wesley-${v.number}-${slugify(p.title)}`.slice(0, 90).replace(/-$/, "");
   const prefatory = p.prefatory.map(t => `Wesley’s note printed with this sermon: “${t.replace(/\s*--\s*/g, " — ").trim()}”`);
   wesley.push({
-    slug, preacher: "wesley", number: String(v.number), title: p.title, volume: v.volume, series: later.edition.title, published: later.edition.published,
+    slug, preacher: "wesley", number: String(v.number), title: p.title, volume: v.volume, series: later.edition.title, published: laterYear(v.volume),
     ...(p.subtitle ? { occasion: p.subtitle } : {}),
-    note: [...prefatory, LATER_NOTE].join(" "),
+    note: [...prefatory, laterNote(v.volume)].join(" "),
     ...(textVersion ? { textVersion } : {}),
     refs, quote: p.quote, words: v.words,
     scan: { id: scan.id, title: scan.title, date: scan.date, library: scan.library, coverage: v.coverage },
@@ -365,6 +388,8 @@ for (const vol of wfSources.volumes) {
   if (sha(buf) !== vol.transcription.sha256) fail(`${vol.transcription.file} digest changed (${sha(buf)}). Re-run verify-whitefield-sermons.py after reviewing the new source.`);
   wfVolumes.set(vol.volume, { vol, sermons: splitWhitefield(buf.toString("utf8")) });
 }
+// Sermon VII quotes the Prayer Book Psalter.
+const wfTextVersions = pinnedTextVersions("whitefield", wfSources.textVersions, "whitefield-sources.json");
 for (const v of wfVerification.verified) {
   const { vol, sermons: chunks } = wfVolumes.get(v.volume) ?? fail(`Whitefield volume ${v.volume} not pinned`);
   const lines = chunks.get(v.number) ?? fail(`Whitefield sermon ${v.number} missing from volume ${v.volume}`);
@@ -378,8 +403,10 @@ for (const v of wfVerification.verified) {
   const refs = refLine && parseRefLine(toEnd ? `${toEnd[1]} ${toEnd[2]}:${toEnd[3]}-${versesOf(code(BOOKS.indexOf(canonicalBook(toEnd[1])) + 1, Number(toEnd[2]), 0)).length}` : refLine);
   if (!refs) { whitefieldProblems.push(`Whitefield ${v.number}: unparsed reference "${p.refLine}"`); continue; }
   // Sermon XLVI prints its text, then "The whole verse is:" and the verse; check the verse.
-  const agreement = kjvAgreement(p.quote.split("The whole verse is:").pop(), refs);
-  if (agreement < 0.8) { whitefieldProblems.push(`Whitefield ${v.number}: text "${p.quote.slice(0, 60)}" does not match KJV ${refLine} (${agreement.toFixed(2)})`); continue; }
+  const tv = wfTextVersions.get(v.number);
+  const checked = p.quote.split("The whole verse is:").pop();
+  const agreement = tv ? textAgreement(checked, tv.text) : kjvAgreement(checked, refs);
+  if (agreement < (tv ? tv.minAgreement : 0.8)) { whitefieldProblems.push(`Whitefield ${v.number}: text "${p.quote.slice(0, 60)}" does not match ${tv ? tv.version : "KJV"} ${refLine} (${agreement.toFixed(2)})`); continue; }
   const slug = `whitefield-${v.number}-${slugify(title)}`.slice(0, 90).replace(/-$/, "");
   const date = printedDate(p.occasion);
   const notes = [p.textNote && `Note printed with this sermon: “${p.textNote}”`, WHITEFIELD_NOTES[v.number]].filter(Boolean);
@@ -388,6 +415,7 @@ for (const v of wfVerification.verified) {
     ...(date ? { date } : {}),
     ...(p.occasion ? { occasion: p.occasion } : {}),
     ...(notes.length ? { note: notes.join(" ") } : {}),
+    ...(tv ? { textVersion: tv.version } : {}),
     refs, quote: p.quote, words: v.words,
     scan: { id: vol.scan.id, title: vol.scan.title, date: vol.scan.date, library: vol.scan.library, coverage: v.coverage },
   });
@@ -396,7 +424,7 @@ for (const v of wfVerification.verified) {
 whitefield.sort((a, b) => Number(a.number) - Number(b.number));
 problems.push(...whitefieldProblems);
 
-// ---------- Alexander Maclaren: Expositions of Holy Scripture, Psalms I.–XLIX. (1908 printing) ----------
+// ---------- Alexander Maclaren: Expositions of Holy Scripture, Psalms I.–XLIX. (1908) and LI.–CXLV. (undated reprint) ----------
 const mcSources = JSON.parse(fs.readFileSync(at("scripts/data/maclaren-sources.json"), "utf8"));
 const mcVerification = JSON.parse(fs.readFileSync(at("scripts/data/maclaren-verification.json"), "utf8"));
 const SMALL_WORDS = new Set("a an and as at but by for from in into of on or the to with".split(" "));
@@ -404,34 +432,51 @@ const SMALL_WORDS = new Set("a an and as at but by for from in into of on or the
 const maclarenTitle = t => t.replace(/--/g, " — ").toLowerCase().split(/\s+/)
   .map((w, i) => (i > 0 && SMALL_WORDS.has(w) ? w : w.replace(/[a-z]/, c => c.toUpperCase()))).join(" ")
   .replace(/ — /g, "—").replace(/(^|[\s—])'/g, "$1‘").replace(/'/g, "’");
+// Same rule as REF_CORRECTIONS above: each correction must pass the KJV check.
+const MACLAREN_REF_CORRECTIONS = {
+  // The transcription's contents read "Psalm lxv. 8"; the scan's contents and the text printed with the sermon read lxv. 3.
+  "SIN OVERCOMING AND OVERCOME": "Psalms 65:3",
+};
+// Texts quoted from the Revised Version (1885) that the contents do not mark "R.V.".
+const MACLAREN_TEXT_VERSIONS = {
+  // "Passing through the valley of Weeping they make it a place of springs" (KJV: "the valley of Baca make it a well").
+  "HAPPY PILGRIMS": "Revised Version",
+};
 const maclaren = [];
 const maclarenProblems = [];
+// The volumes do not number their sermons: the number is the sermon's place in the two Psalms volumes, in order.
+let mcOffset = 0;
 for (const vol of mcSources.volumes) {
   const buf = fs.readFileSync(path.join(src, "maclaren", vol.transcription.file));
   if (sha(buf) !== vol.transcription.sha256) fail(`${vol.transcription.file} digest changed (${sha(buf)}). Re-run verify-maclaren-sermons.py after reviewing the new source.`);
-  const chunks = splitMaclaren(buf.toString("utf8"));
+  const chunks = splitMaclaren(buf.toString("utf8"), vol.volume);
   for (const v of mcVerification.verified.filter(v => v.volume === vol.volume)) {
     const chunk = chunks[v.position - 1] ?? fail(`Maclaren exposition ${v.position} missing`);
     if (chunk.title !== v.title) fail(`Maclaren exposition ${v.position}: "${chunk.title}", verified "${v.title}"`);
     if (maclarenWords(chunk.lines) !== v.words) fail(`Maclaren "${v.title}": ${maclarenWords(chunk.lines)} words, verified ${v.words}`);
     if (v.source !== vol.scan.id) fail(`Maclaren "${v.title}": verified against unpinned scan ${v.source}`);
     const p = parseMaclaren(chunk.title, chunk.lines);
-    const { refLine, revised } = contentsRef(chunk.ref);
+    const { refLine: contentsLine, revised, both } = contentsRef(chunk.ref);
+    const refLine = MACLAREN_REF_CORRECTIONS[chunk.title] ?? contentsLine;
     const refs = parseRefLine(refLine);
     if (!refs) { maclarenProblems.push(`Maclaren "${v.title}": unparsed reference "${chunk.ref}"`); continue; }
-    const textVersion = revised ? "Revised Version" : undefined;
-    const agreement = kjvAgreement(p.quote, refs);
+    const textVersion = both ? "Authorised Version and Revised Version" : revised ? "Revised Version" : MACLAREN_TEXT_VERSIONS[chunk.title];
+    // A verse printed in both versions: its Authorised Version text must match the KJV.
+    const agreement = kjvAgreement(both ? p.texts.find(t => t.version === "Authorised Version").text : p.quote, refs);
     if (agreement < (textVersion ? TEXT_VERSION_FLOOR : 0.8)) { maclarenProblems.push(`Maclaren "${v.title}": text does not match KJV ${refLine} (${agreement.toFixed(2)})`); continue; }
     const title = maclarenTitle(chunk.title);
-    const slug = `maclaren-psalms-${slugify(title)}`.slice(0, 90).replace(/-$/, "");
+    // Both volumes have "A Song of Deliverance"; a repeated title gets its psalm number.
+    let slug = `maclaren-psalms-${slugify(title)}`.slice(0, 90).replace(/-$/, "");
+    if (maclaren.some(s => s.slug === slug)) slug = `${slug}-psalm-${decode(refs[0][0]).c}`;
     maclaren.push({
-      slug, preacher: "maclaren", number: String(v.position), title, volume: vol.volume, series: mcSources.edition.series, part: vol.part, published: mcSources.edition.published,
+      slug, preacher: "maclaren", number: String(mcOffset + v.position), title, volume: vol.volume, series: mcSources.edition.series, part: vol.part, published: vol.published,
       ...(textVersion ? { textVersion } : {}),
       refs, quote: p.quote, words: v.words,
       scan: { id: vol.scan.id, title: vol.scan.title, date: vol.scan.date, library: vol.scan.library, coverage: v.coverage },
     });
     bodies.set(slug, p.blocks);
   }
+  mcOffset += chunks.length;
 }
 problems.push(...maclarenProblems);
 if (problems.length) console.warn(`Skipped ${problems.length}:\n  ${problems.join("\n  ")}`);
@@ -478,10 +523,11 @@ const manifest = {
       edition: { ...wesleySources.edition, transcriptions: wesleySources.volumes.map(v => ({ volume: v.volume, gutenberg: v.transcription.gutenberg, sha256: v.transcription.sha256 })) },
       criteria: wesleyVerification.criteria,
       later: {
-        counts: { checked: laterVerification.checked, published: wesley.filter(s => s.published === later.edition.published).length, rejected: laterVerification.rejected },
+        counts: { checked: laterVerification.checked, published: wesley.filter(s => s.published !== wesleySources.edition.published).length, rejected: laterVerification.rejected },
         edition: later.edition,
         transcription: { publisher: later.transcription.publisher, page: later.transcription.page, url: later.transcription.url, sha256: later.transcription.sha256 },
         scans: [...laterScans.values()].map(s => ({ volume: s.volume, id: s.id, library: s.library })),
+        volumes: later.volumes.map(v => ({ volume: v.volume, published: laterYear(v.volume), imprint: v.imprint ?? later.edition.imprint })),
         criteria: laterVerification.criteria,
       },
     },
@@ -492,9 +538,10 @@ const manifest = {
     },
     maclaren: {
       counts: { checked: mcVerification.checked, published: maclaren.length, rejected: mcVerification.rejected, skippedHere: maclarenProblems.length },
-      edition: { ...mcSources.edition, transcriptions: mcSources.volumes.map(v => ({ part: v.part, gutenberg: v.transcription.gutenberg, sha256: v.transcription.sha256 })), scans: mcSources.volumes.map(v => ({ part: v.part, id: v.scan.id, library: v.scan.library })) },
+      edition: { ...mcSources.edition, transcriptions: mcSources.volumes.map(v => ({ part: v.part, gutenberg: v.transcription.gutenberg, sha256: v.transcription.sha256 })), scans: mcSources.volumes.map(v => ({ part: v.part, id: v.scan.id, library: v.scan.library, date: v.scan.date })), volumes: mcSources.volumes.map(v => ({ part: v.part, published: v.published, imprint: v.imprint })) },
       criteria: mcVerification.criteria,
-      rejected: mcVerification.rejectedSermons.map(r => ({ title: maclarenTitle(r.title), coverage: r.coverage, reason: r.reason })),
+      rejected: mcVerification.rejectedSermons.map(r => ({ title: maclarenTitle(r.title), coverage: r.coverage, reason: r.reason,
+        note: mcSources.volumes.find(v => v.volume === r.volume)?.rejectedNotes?.[r.title] ?? fail(`Maclaren "${r.title}": rejected without a reviewed note`) })),
     },
   },
 };

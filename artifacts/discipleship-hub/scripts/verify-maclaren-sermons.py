@@ -40,9 +40,11 @@ MIN_COVERAGE, MAX_CASE, MAX_ARCHAIC = 0.98, 4.0, 1.0
 ARCHAIC = set("ye thee thou thy thine hath doth saith unto art shalt wilt hast dost henceforth wherefore thereof whereby lest yea nay shew shewed spake wist ere hither thither whence".split())
 CONTENTS_ENTRY = re.compile(r"^(.*?) \((.*)\)$")
 
-def contents(lines):
-    """[(title, reference)] from the first contents list (entries may wrap)."""
-    start = next(i for i, l in enumerate(lines) if l.strip() == "CONTENTS")
+HEADINGS = {1: "VOLUME I:", 2: "VOLUME II:"}
+
+def contents(lines, after=0):
+    """[(title, reference)] from the first contents list after line `after` (entries may wrap)."""
+    start = next(i for i, l in enumerate(lines) if i >= after and l.strip() == "CONTENTS")
     out, cur = [], []
     for l in lines[start + 1:]:
         if l.startswith("    ") and out:
@@ -58,11 +60,13 @@ def contents(lines):
         cur.append(l.strip())
     return out, start + 1
 
-def split_sermons(text):
-    """[(title, reference, [lines])] for the first volume; lines start after the title line."""
+def split_sermons(text, volume=1):
+    """[(title, reference, [lines])] for one Psalms volume; lines start after the title line.
+    A volume ends at the next volume's heading, or at the end of the eBook."""
     lines = text.replace("\r", "").split("\n")
-    entries, after = contents(lines)
-    stop = next(i for i, l in enumerate(lines) if l.startswith("VOLUME II:"))
+    head = next(i for i, l in enumerate(lines) if l.startswith(HEADINGS[volume]))
+    entries, after = contents(lines, head)
+    stop = next(i for i, l in enumerate(lines) if i > after and (l.startswith("VOLUME ") or l.startswith("*** END OF")))
     pos, i = [], after + len(entries)
     for title, _ in entries:
         while lines[i].strip() != title:
@@ -134,7 +138,7 @@ def main():
         if hashlib.sha256(open(path, "rb").read()).hexdigest() != t["sha256"]:
             sys.exit(f"{path}: differs from the pinned sha256")
         scan = ocr(os.path.join(src, "ocr", f"{s['id']}.txt"), s["md5"])
-        for k, (title, ref, lines) in enumerate(split_sermons(open(path, encoding="utf-8").read()), 1):
+        for k, (title, ref, lines) in enumerate(split_sermons(open(path, encoding="utf-8").read(), vol["volume"]), 1):
             words = tokens(clean("\n".join(lines)))
             r = compare(words, *scan)
             row = {"volume": vol["volume"], "position": k, "title": title, "words": len(words), "source": s["id"], **(r or {})}

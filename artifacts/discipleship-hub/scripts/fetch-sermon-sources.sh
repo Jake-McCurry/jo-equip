@@ -71,7 +71,7 @@ for sup in cfg.get("supplements", []):
         raise SystemExit(f"{s['id']}: OCR text changed on Internet Archive (md5). Review it before updating wesley-sources.json.")
     open(f"{out}/ocr/{s['id']}.txt", "wb").write(body)
 print(f"{len(cfg['volumes'])} Wesley volumes, {len(cfg.get('supplements', []))} supplementary scan(s)")
-# Later sermons: the CCEL plain text (Jackson's 1872 text) and scans of the 1788 volumes 5-8.
+# Later sermons: the CCEL plain text (Jackson's 1872 text) and scans of the 1788 volumes 5-8 and the 1800 volume 9.
 later = cfg["later"]
 t = later["transcription"]
 body = fetch([t["url"]])
@@ -91,9 +91,16 @@ for v in later["volumes"]:
         if hashlib.md5(body).hexdigest() != s["md5"]:
             raise SystemExit(f"{s['id']}: OCR text changed on Internet Archive (md5). Review it before updating wesley-sources.json.")
         open(f"{out}/ocr/{s['id']}.txt", "wb").write(body)
-print(f"{sum(len(v['scans']) for v in later['volumes'])} scans of the 1788 volumes 5-8")
+# Texts quoted from the Prayer Book Psalter (Sermon 121), checked against a pinned copy of it.
+for tv in later.get("textVersions", []):
+    src = tv["source"]
+    body = fetch(src["urls"])
+    if hashlib.sha256(body).hexdigest() != src["sha256"]:
+        raise SystemExit(f"Gutenberg #{src['gutenberg']} changed (sha256). Review it before updating wesley-sources.json.")
+    open(f"{out}/wesley/{src['file']}", "wb").write(body)
+print(f"{sum(len(v['scans']) for v in later['volumes'])} scans of the later volumes (1788 vols 5-8, 1800 vol 9)")
 PY
-# Whitefield (Works, 1771-1772, vols 5-6) and Maclaren (Expositions, Psalms I-XLIX, 1908):
+# Whitefield (Works, 1771-1772, vols 5-6, and the Prayer Book Psalter text of Sermon VII) and Maclaren (Expositions, both Psalms volumes):
 # Project Gutenberg transcriptions pinned by sha256, scan OCR pinned by md5.
 python3 - "$here/data" "$dir" <<'PY'
 import hashlib, json, os, sys, urllib.request
@@ -119,6 +126,13 @@ for preacher in ("whitefield", "maclaren"):
         if hashlib.md5(body).hexdigest() != s["md5"]:
             raise SystemExit(f"{s['id']}: OCR text changed on Internet Archive (md5). Review it before updating {preacher}-sources.json.")
         open(f"{out}/ocr/{s['id']}.txt", "wb").write(body)
+    # Texts quoted from another version (Whitefield VII: the Prayer Book Psalter), pinned by sha256.
+    for tv in cfg.get("textVersions", []):
+        src = tv["source"]
+        body = fetch(src["urls"])
+        if hashlib.sha256(body).hexdigest() != src["sha256"]:
+            raise SystemExit(f"Gutenberg #{src['gutenberg']} changed (sha256). Review it before updating {preacher}-sources.json.")
+        open(f"{out}/{preacher}/{src['file']}", "wb").write(body)
     print(f"{preacher}: {len(cfg['volumes'])} volume(s)")
 PY
 echo "done: $dir"

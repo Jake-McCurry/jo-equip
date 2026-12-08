@@ -41,6 +41,9 @@
   Cache-Control: public, max-age=2592000, must-revalidate
 /articles/*.pdf
   Cache-Control: public, max-age=2592000, must-revalidate
+/downloads/*
+  Cache-Control: public, max-age=2592000, must-revalidate
+  X-Robots-Tag: noindex
 
 # Brand assets — safe to cache for a day.
 /favicon.svg

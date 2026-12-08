@@ -65,9 +65,10 @@
 - [Bible map sources](bible-map-sources.md) — OpenBible/Theographic/Natural Earth + AWS terrain (atlas style); tile-data defects and static atlas render pitfalls.
 - [Spurgeon sermon verification](spurgeon-sermon-verification.md) — CC0 markdown is a modernized edition; publish only scan-verified sermons via case-sensitive diff; IA uploader PDFs excluded.
 - [Wesley sermon sources](wesley-sermon-sources.md) — 1771 Works via Gutenberg + Duke scans (XLIX gap via 1777 pamphlet); later sermons via CCEL Jackson text vs 1788 scans.
-- [Whitefield/Maclaren sermon sources](whitefield-maclaren-sermon-sources.md) — thresholds, known exclusions, modern-licence findings; user prefers Bible tools over more sermons.
+- [Whitefield/Maclaren sermon sources](whitefield-maclaren-sermon-sources.md) — thresholds, known exclusions, Psalter exception; user prefers Bible tools over more sermons.
 - [Bible tools roadmap](bible-tools-roadmap.md) — user prefers Bible tools over more content; Nave's topical index deferred to a later list.
 - [Easton dictionary source](easton-dictionary-source.md) — SWORD zLD module; bare-number refs mislinked to Genesis; Æ in KJV; 1893 scan for spot-check.
 - [Bible reader tappable-text modes](bible-reader-inline-modes.md) — tappable text is span[role=button] inline-block (never <button>, blocks copy); alternate modes must keep that box.
 - [JesusOnline Equip rebrand](brand-rename-jesus-online-equip.md) — "JesusOnline" is always one word; staged brief-by-brief rename; titles/meta/JSON-LD/body keep JO EQUIP until a brief covers them.
 - [Cloudflare asset file limit](cloudflare-asset-file-limit.md) — CF caps static files per version (Free 20k, Paid 100k); builds pass then upload fails; user chose Paid.
+- [Growth docx series import](growth-docx-series-import.md) — config-driven Word importer; verify word-for-word; Prayer picture-tables transcribed; old Adventure URLs 301.

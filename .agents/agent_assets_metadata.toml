@@ -623,3 +623,17 @@ mtime_ms = 1796687684352
 storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/943a2660-73a9-46c4-8ac1-d7a1656063d9/6c6c24cf-9600-4ee8-8a6f-5d140d2838d6"
 storage_version_token = "1796687688178725"
 content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+[[outputs]]
+id = "jmJSaaRFyyMASI2euFzxw"
+uri = "file://attached_assets/imparted-glory-cover-fixed.png"
+type = "image"
+title = "Imparted Glory cover (author line cleaned up)"
+description = "Full-resolution cover with “Mary and Friends” re-set in a crisp serif; used for the site thumbnails and the book PDF."
+logical_id = "81ae4bd1-3df4-49d2-b136-73d8d95a7032"
+content_hash = "sha256:c87f6700212c2ae0fa8008dd26a289b627810a2d0a17e55cd39c82187755f848"
+size = 4654100
+mtime_ms = 1796707796793
+storage_uri = "gcs://replit-rams-assets-picard/rams/assets/repl:89d90917-151d-4be4-8bab-6025a9166e47/81ae4bd1-3df4-49d2-b136-73d8d95a7032/1b6bc3b7-0f98-442a-a3f2-a49d4f91d9cd"
+storage_version_token = "1796707842156675"
+content_type = "image/png"

@@ -90,6 +90,7 @@ const VALID_BOOK_IDS = new Set([
   "your-new-identity-in-christ",
   "walking-in-the-spirit",
   "the-abiding-room",
+  "imparted-glory",
 ]);
 
 const JSON_HEADERS = {

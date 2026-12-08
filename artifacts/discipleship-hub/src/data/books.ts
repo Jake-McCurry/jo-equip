@@ -92,6 +92,15 @@ const bookCatalog: Book[] = [
     pdf: "/books/walking-in-the-spirit.pdf",
   },
   {
+    id: "imparted-glory",
+    title: "Imparted Glory",
+    subtitle: "Redeemed Identity on Display",
+    author: "Mary and Friends",
+    description: "A ten-chapter study of the glory Jesus has given His followers and how our redeemed identity as God's beloved children is meant to be displayed in everyday life.",
+    cover: "/books/covers/imparted-glory.jpg",
+    pdf: "/books/imparted-glory.pdf",
+  },
+  {
     id: "the-abiding-room",
     title: "The Abiding Room",
     author: "Kevin Seacat",
@@ -238,6 +247,7 @@ const listedBookIds = [
   "your-new-identity-in-christ",
   "beholding-the-majesty-of-god",
   "walking-in-the-spirit",
+  "imparted-glory",
   "who-is-the-real-jesus",
   "has-science-discovered-god",
   "extraordinary-evangelism",

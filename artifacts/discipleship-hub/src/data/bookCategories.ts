@@ -15,6 +15,7 @@ export const bookCategories: BookCategory[] = [
       "your-new-identity-in-christ",
       "beholding-the-majesty-of-god",
       "walking-in-the-spirit",
+      "imparted-glory",
     ].map(id => {
       const b = books.find(b => b.id === id);
       if (!b) throw new Error(`Missing book ID: ${id}`);

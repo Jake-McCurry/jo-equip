@@ -87,3 +87,13 @@
 /* Five desktop tabs must stay visible without scrolling. */
 .br-pane .br-tabs { gap: 0; }
 .br-pane .br-tab { padding: .5rem .3rem; font-size: .84rem; }
+
+/* Tappable text is span[role=button] (not <button>) so readers can drag-select and copy across verses. */
+.br-sword, .br-dword, .br-vnum-btn { display: inline-block; }
+.br-dragcopy { position: fixed; transform: translateX(-50%); z-index: 45; display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.br-dragcopy-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1rem; white-space: nowrap; border-radius: 999px;
+  background: var(--color-hero); color: #fff; font-weight: 700; font-size: .95rem; box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+.br-dragcopy-btn:hover { filter: brightness(1.08); }
+.br-dragcopy-err { max-width: 18rem; padding: .4rem .7rem; border-radius: 8px; background: var(--warm-50); border: 1px solid var(--warm-300); font-size: .85rem; font-weight: 600; text-align: center; }
+[role="button"].br-verse:focus-visible { outline: 2px solid var(--color-hero); outline-offset: 2px; }
+@media print { .br-dragcopy { display: none !important; } }

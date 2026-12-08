@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   validateBook, splitPassage, passageCopyText, bibleHref,
-  viewToHash, hashToView, parseSaved, toggleSaved, unwrap,
+  viewToHash, hashToView, parseSaved, toggleSaved, unwrap, selectionCopyText, passageCitation,
 } from "../src/components/promises/promise-utils.ts";
 
 const bytes = readFileSync(new URL("../public/promises/book.json", import.meta.url));
@@ -16,16 +16,16 @@ const blocks = [...book.introduction, ...book.groups.flatMap(g => [
 const passages = blocks.filter(b => b.kind === "passage");
 const tight = s => s.replace(/\s/g, "");
 
-test("local corpus is byte-for-byte identical to the supplied dataset", () => {
+test("local corpus matches the reviewed dataset (original + BSB additions)", () => {
   assert.equal(createHash("sha256").update(bytes).digest("hex"),
-    "f2356cc4c45f240a455e063f8b7a2be263707f9179223cb75ced9116c00e7383");
+    "762b741c7e11b7556bb2c9c05646864ee8c87f0408f6db12c5628ae54306258f");
   assert.deepEqual(book.groups.map(g => [g.id, g.topics.length]), [
-    ["situation", 21], ["feelings", 13], ["relationships", 2],
+    ["situation", 21], ["feelings", 13], ["relationships", 4],
     ["identity", 18], ["future", 13], ["character", 18],
   ]);
-  assert.equal(topics.length, 85);
-  assert.equal(topics.flatMap(t => t.blocks).filter(b => b.kind === "passage").length, 568);
-  assert.equal(new Set(topics.map(t => t.id)).size, 85);
+  assert.equal(topics.length, 87);
+  assert.equal(topics.flatMap(t => t.blocks).filter(b => b.kind === "passage").length, 880);
+  assert.equal(new Set(topics.map(t => t.id)).size, 87);
   assert.match(book.sourceTitle, /God’s Promises for a New Year/);
   assert.ok(!bytes.toString().includes(["follow", "jesusonline", "com"].join(".")));
 });
@@ -83,4 +83,31 @@ test("saved-study parsing and toggling support repeatable save and unsave", () =
 test("invalid local content is rejected rather than rendered as empty success", () => {
   for (const bad of [null, {}, { ...book, groups: [] }, { ...book, introduction: [null] }])
     assert.throws(() => validateBook(bad), /malformed/);
+});
+
+test("passages in every topic are in canonical Bible order", async () => {
+  const { BOOKS, canonicalBook } = await import("../worker/bible-catalog.js");
+  const order = new Map(BOOKS.map((b, i) => [b.name, i]));
+  const key = b => {
+    const m = (b.bibleReference || b.reference).match(/^(.+?)\s+(\d+)(?::(\d+))?/);
+    return [order.get(canonicalBook(m[1])), +m[2], m[3] ? +m[3] : 0];
+  };
+  for (const t of topics) {
+    const keys = t.blocks.map(key);
+    for (let i = 1; i < keys.length; i++) {
+      const [a, b] = [keys[i - 1], keys[i]];
+      const ok = a[0] < b[0] || (a[0] === b[0] && (a[1] < b[1] || (a[1] === b[1] && a[2] <= b[2])));
+      assert.ok(ok, `${t.id}: ${t.blocks[i - 1].reference} before ${t.blocks[i].reference}`);
+    }
+  }
+});
+
+test("a highlighted part of a verse copies with its reference", () => {
+  const b = passages.find(x => x.translation === "BSB");
+  const cite = passageCitation(b);
+  assert.equal(selectionCopyText("  one flesh  ", [cite]), `one flesh\n—${cite}`);
+  assert.equal(selectionCopyText(`one flesh\n—${b.reference}\nBSB`, [cite]), `one flesh\n—${b.reference}\nBSB`);
+  assert.equal(selectionCopyText("a\n\nb", ["John 3:16, NET", "Romans 8:28, NIV"]), "a\n\nb\n—John 3:16, NET; Romans 8:28, NIV");
+  assert.equal(selectionCopyText("   ", [cite]), "");
+  assert.equal(selectionCopyText("intro words", []), "intro words");
 });

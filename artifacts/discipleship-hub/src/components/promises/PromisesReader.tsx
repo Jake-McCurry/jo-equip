@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { BookOpen, Bookmark, BookmarkCheck, ChevronDown, Copy, ExternalLink, Menu, Printer, RotateCw, Share2, X } from "lucide-react";
 import {
-  bibleHref, copyText, findTopic, hashToView, linkifyParts, loadSaved, splitPassage, storeSaved,
+  bibleHref, copyText, findTopic, hashToView, linkifyParts, loadSaved, passageCitation, selectionCopyText, splitPassage, storeSaved,
   toggleSaved, topicCopyText, unwrap, validateBook, viewToHash,
   type Block, type PromiseBook, type View,
 } from "./promise-utils";
@@ -19,7 +19,7 @@ function PassageBlock({ block, baseUrl }: { block: Block; baseUrl: string }) {
   const { quote } = splitPassage(block);
   const href = bibleHref(baseUrl, block);
   return (
-    <figure className="pg-passage">
+    <figure className="pg-passage" data-cite={passageCitation(block)}>
       <blockquote className="pg-quote">{quote}</blockquote>
       <figcaption className="pg-cite">
         <span aria-hidden="true">—</span>
@@ -35,6 +35,22 @@ function PassageBlock({ block, baseUrl }: { block: Block; baseUrl: string }) {
       {block.referenceNote && <p className="pg-note">{block.referenceNote}</p>}
     </figure>
   );
+}
+
+/** The reader's current highlight inside the reading area, with the citations it touches. */
+function readSelection(region: HTMLElement | null): { text: string; rect: DOMRect } | null {
+  const sel = window.getSelection();
+  if (!region || !sel || sel.isCollapsed || sel.rangeCount === 0) return null;
+  const range = sel.getRangeAt(0);
+  if (!region.contains(range.commonAncestorContainer)) return null;
+  const cites = Array.from(region.querySelectorAll<HTMLElement>(".pg-passage"))
+    .filter(fig => range.intersectsNode(fig))
+    .map(fig => fig.dataset.cite || "")
+    .filter(Boolean);
+  const raw = sel.toString().replace(/\s*\(opens the NET Bible reader in a new tab\)/g, "");
+  const text = selectionCopyText(raw, cites);
+  if (!text) return null;
+  return { text, rect: range.getBoundingClientRect() };
 }
 
 function Blocks({ blocks, baseUrl }: { blocks: Block[]; baseUrl: string }) {
@@ -142,6 +158,49 @@ export default function PromisesReader({ baseUrl }: Props) {
     }
     const ok = await copyText(url);
     flash(ok ? "Link copied to clipboard." : `Copy this link: ${url}`, ok ? "ok" : "warn");
+  };
+
+  // Highlight-to-copy: a floating Copy button follows any selection in the reading area,
+  // and keyboard/menu copies of a highlight also carry the verse reference.
+  const [selCopy, setSelCopy] = useState<{ text: string; top: number; left: number } | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const s = readSelection(readingRef.current);
+        if (!s || (s.rect.width === 0 && s.rect.height === 0)) { setSelCopy(null); return; }
+        const half = 48;
+        const left = Math.min(window.innerWidth - half - 8, Math.max(half + 8, s.rect.left + s.rect.width / 2));
+        const below = s.rect.bottom + 10;
+        const top = below + 44 > window.innerHeight ? Math.max(8, s.rect.top - 54) : below;
+        setSelCopy({ text: s.text, top, left });
+      });
+    };
+    const onNativeCopy = (e: ClipboardEvent) => {
+      const s = readSelection(readingRef.current);
+      if (!s || !e.clipboardData) return;
+      e.clipboardData.setData("text/plain", s.text);
+      e.preventDefault();
+    };
+    document.addEventListener("selectionchange", update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    document.addEventListener("copy", onNativeCopy);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("selectionchange", update);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.removeEventListener("copy", onNativeCopy);
+    };
+  }, []);
+
+  const onCopySelection = async () => {
+    if (!selCopy) return;
+    const ok = await copyText(selCopy.text);
+    flash(ok ? "Copied with reference." : "Your browser blocked clipboard access. Press Ctrl+C (or ⌘C) to copy.", ok ? "ok" : "warn");
+    if (ok) { window.getSelection()?.removeAllRanges(); setSelCopy(null); }
   };
 
   const current = useMemo(() => (book && view.kind === "topic" ? findTopic(book, view.topicId) : null), [book, view]);
@@ -319,6 +378,12 @@ export default function PromisesReader({ baseUrl }: Props) {
         </nav>
         <div ref={readingRef} tabIndex={-1} className="pg-reading" data-testid="region-reading">{reading}</div>
       </div>
+      {selCopy && (
+        <button type="button" className="pg-selcopy" style={{ top: selCopy.top, left: selCopy.left }}
+          onMouseDown={e => e.preventDefault()} onClick={onCopySelection} data-testid="button-copy-selection">
+          <Copy size={15} aria-hidden="true" /> Copy
+        </button>
+      )}
       <div className={`pg-status ${status ? "is-on" : ""} ${status?.tone === "warn" ? "is-warn" : ""}`} role="status" aria-live="polite">{status?.msg}</div>
     </div>
   );

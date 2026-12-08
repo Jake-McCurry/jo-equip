@@ -8,3 +8,4 @@ Keep the Ministry Holy Spirit collection and its articles accessible with `noind
 **Why:** The two collections currently contain the same nine source articles, but the user wants to compare them individually before approving permanent redirects.
 
 **How to apply:** Preserve both live collections during review. Any later redirect work must follow the user-approved URL mapping and should remove this temporary rule once consolidation is complete.
+Exception approved December 8, 2026: the ten web-only "fruit of the Spirit" editorial links now target the BB Walking Spirit article (user-supplied link list). Other links stay as they are until the user approves consolidation.

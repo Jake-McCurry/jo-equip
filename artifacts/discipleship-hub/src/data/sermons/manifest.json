@@ -1,8 +1,8 @@
 {
  "files": {
-  "index": "5b1cfe3119"
+  "index": "9a257e5edc"
  },
- "published": 480,
+ "published": 540,
  "preachers": {
   "spurgeon": {
    "counts": {
@@ -68,8 +68,8 @@
    },
    "later": {
     "counts": {
-     "checked": 55,
-     "published": 51,
+     "checked": 72,
+     "published": 68,
      "rejected": {
       "too little of the text matched the scan": 1,
       "wording differs from the printing": 3
@@ -78,9 +78,9 @@
     "edition": {
      "title": "Sermons on Several Occasions",
      "imprint": "London: New Chapel, City-Road, 1788",
-     "volumes": "5–8",
+     "volumes": "5–9",
      "published": 1788,
-     "numbering": "Thomas Jackson's edition of Wesley's Works (London, 1872), sermons 54–108"
+     "numbering": "Thomas Jackson's edition of Wesley's Works (London, 1872), sermons 54–126 (115 is not in volume 9)"
     },
     "transcription": {
      "publisher": "Christian Classics Ethereal Library",
@@ -118,6 +118,43 @@
       "volume": 8,
       "id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8",
       "library": "Eighteenth Century microfilm (ESTC T17802)"
+     },
+     {
+      "volume": 9,
+      "id": "sermonsonseveral09wesliala",
+      "library": "University of California Libraries"
+     },
+     {
+      "volume": 9,
+      "id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1800_9",
+      "library": "Eighteenth Century microfilm"
+     }
+    ],
+    "volumes": [
+     {
+      "volume": 5,
+      "published": 1788,
+      "imprint": "London: New Chapel, City-Road, 1788"
+     },
+     {
+      "volume": 6,
+      "published": 1788,
+      "imprint": "London: New Chapel, City-Road, 1788"
+     },
+     {
+      "volume": 7,
+      "published": 1788,
+      "imprint": "London: New Chapel, City-Road, 1788"
+     },
+     {
+      "volume": 8,
+      "published": 1788,
+      "imprint": "London: New Chapel, City-Road, 1788"
+     },
+     {
+      "volume": 9,
+      "published": 1800,
+      "imprint": "London: G. Story, 1800"
      }
     ],
     "criteria": {
@@ -130,9 +167,9 @@
   "whitefield": {
    "counts": {
     "checked": 59,
-    "published": 58,
+    "published": 59,
     "rejected": 0,
-    "skippedHere": 1
+    "skippedHere": 0
    },
    "edition": {
     "title": "The Works of the Reverend George Whitefield, M.A.",
@@ -174,20 +211,24 @@
   },
   "maclaren": {
    "counts": {
-    "checked": 38,
-    "published": 37,
-    "rejected": 1,
+    "checked": 81,
+    "published": 79,
+    "rejected": 2,
     "skippedHere": 0
    },
    "edition": {
-    "title": "Expositions of Holy Scripture: The Book of Psalms I. to XLIX.",
-    "imprint": "London: Hodder and Stoughton, 1908",
+    "title": "Expositions of Holy Scripture: The Book of Psalms",
+    "imprint": "London: Hodder and Stoughton, 1908 (Psalms I. to XLIX.); Hartford: S. S. Scranton, undated (Psalms LI. to CXLV.)",
     "series": "Expositions of Holy Scripture",
-    "published": 1908,
-    "note": "Maclaren's sermons as he revised them for his Expositions of Holy Scripture (1904–1910). Only the first Psalms volume is published here so far.",
+    "note": "Maclaren's sermons as he revised them for his Expositions of Holy Scripture (1904–1910). Both Psalms volumes are published here: Psalms I. to XLIX. and Psalms LI. to CXLV.",
     "transcriptions": [
      {
       "part": "Psalms I. to XLIX.",
+      "gutenberg": 7925,
+      "sha256": "ca79e0cc06ef8dda8f7e139539f6db4e6782d3e0d5a6ebf94773b74b88e37c32"
+     },
+     {
+      "part": "Psalms LI. to CXLV.",
       "gutenberg": 7925,
       "sha256": "ca79e0cc06ef8dda8f7e139539f6db4e6782d3e0d5a6ebf94773b74b88e37c32"
      }
@@ -196,7 +237,26 @@
      {
       "part": "Psalms I. to XLIX.",
       "id": "expositionsofhol11macl",
-      "library": "University of Toronto (Victoria College)"
+      "library": "University of Toronto (Victoria College)",
+      "date": "1908"
+     },
+     {
+      "part": "Psalms LI. to CXLV.",
+      "id": "expositionsofhol41macl",
+      "library": "Duke University Divinity School Library",
+      "date": "Hartford: S. S. Scranton, undated"
+     }
+    ],
+    "volumes": [
+     {
+      "part": "Psalms I. to XLIX.",
+      "published": 1908,
+      "imprint": "London: Hodder and Stoughton, 1908"
+     },
+     {
+      "part": "Psalms LI. to CXLV.",
+      "published": null,
+      "imprint": "Hartford: S. S. Scranton, undated"
      }
     ]
    },
@@ -209,7 +269,14 @@
     {
      "title": "The Portrait of the Bride",
      "coverage": 0.903,
-     "reason": "wording differs from the printing"
+     "reason": "wording differs from the printing",
+     "note": "a long passage in the transcription is not in the 1908 printing (90% of the words line up)."
+    },
+    {
+     "title": "Inviolable Messiahs and Prophets",
+     "coverage": 0.979,
+     "reason": "wording differs from the printing",
+     "note": "a few lines of the scanned copy fall into the binding and cannot be read, so its wording cannot be fully checked (97.9% of the words line up; 98% is required)."
     }
    ]
   }

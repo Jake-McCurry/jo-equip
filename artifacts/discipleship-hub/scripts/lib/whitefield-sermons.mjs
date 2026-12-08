@@ -126,3 +126,23 @@ export function parseWhitefield(number, lines) {
     refLine, quote: quoteText, textNote, blocks,
   };
 }
+
+/**
+ * Verses of one psalm from the Prayer Book Psalter in a Book of Common Prayer
+ * transcription ("PSALM 107. _Confitemini Domino_." then numbered verses, each
+ * ending at a blank line), joined with spaces.
+ */
+export function psalterVerses(text, psalm, verses) {
+  const lines = text.replace(/\r/g, "").split("\n");
+  const head = lines.findIndex(l => l.startsWith(`PSALM ${psalm}. `));
+  if (head < 0) throw new Error(`Psalter: no Psalm ${psalm}`);
+  const next = lines.findIndex((l, i) => i > head && /^PSALM \d+\. /.test(l));
+  const end = next < 0 ? lines.length : next;
+  return verses.map(v => {
+    const i = lines.findIndex((l, k) => k > head && k < end && l.startsWith(`${v} `));
+    if (i < 0) throw new Error(`Psalter: no Psalm ${psalm}:${v}`);
+    const out = [];
+    for (let k = i; k < end && lines[k].trim(); k++) out.push(lines[k].trim());
+    return out.join(" ").replace(/^\d+ /, "");
+  }).join(" ");
+}

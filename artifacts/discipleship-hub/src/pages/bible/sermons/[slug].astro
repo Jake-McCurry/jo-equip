@@ -25,7 +25,7 @@ const when = sermon.date && !sermon.occasion ? `${sermon.service ? `${sermon.ser
 const versionName = sermon.textVersion ?? "King James Version";
 const minutes = Math.max(1, Math.round(sermon.words / 200));
 const eyebrow = sermon.preacher === "maclaren"
-  ? `${sermon.series} · The Book of ${sermon.part ?? ""} (${sermon.published})`
+  ? `${sermon.series} · The Book of ${sermon.part ?? ""}${sermon.published ? ` (${sermon.published})` : ""}`
   : `Sermon No. ${sermon.number} · ${sermon.series}${(sermon.preacher === "wesley" && sermon.published !== 1771) || sermon.preacher === "whitefield" ? ` (${sermon.published})` : ""}`;
 const volumeLabel = sermon.preacher === "maclaren" ? `The Book of ${sermon.part}`
   : (sermon.preacher === "wesley" && sermon.published === 1771) || sermon.preacher === "whitefield" ? `Works, Volume ${sermon.volume}` : `Volume ${sermon.volume}`;
@@ -42,7 +42,7 @@ const description = `“${sermon.title}”, sermon No. ${sermon.number} by ${pre
     <p class="bmp-sub">By {preacher.name}</p>
     {sermon.occasion && <p class="srm-meta"><span>{sermon.occasion}</span></p>}
     <p class="srm-meta">
-      {when ? <span>Preached {when}</span> : <span>Published {sermon.published}</span>}
+      {when ? <span>Preached {when}</span> : sermon.published ? <span>Published {sermon.published}</span> : <span>Undated printing</span>}
       <span>{volumeLabel}</span>
       <span>About {minutes} minutes to read</span>
     </p>

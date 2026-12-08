@@ -21,6 +21,10 @@ const mcSources = JSON.parse(read("scripts/data/maclaren-sources.json"));
 const scans = new Map(JSON.parse(read("scripts/data/sermon-scan-sources.json")).map(s => [s.id, s]));
 const indexFile = `public/bible-data/sermons/index.${manifest.files.index}.json`;
 const index = JSON.parse(read(indexFile));
+const pinnedVersions = new Map([
+  ...(wfSources.textVersions ?? []).map(tv => [`whitefield/${tv.sermon}`, tv]),
+  ...(wesleySources.later.textVersions ?? []).map(tv => [`wesley/${tv.sermon}`, tv]),
+]);
 
 const kjv = new Map();
 for (const f of JSON.parse(read("public/knowing-god/bible-search/manifest.json")).translations.kjv.files) {
@@ -84,13 +88,18 @@ test("only verified sermons are published, each tied to a pinned scan", () => {
   assert.deepEqual(wc, verification.criteria, "Wesley's 1771 sermons use the Spurgeon criteria");
   const wesleyScans = new Map(wesleySources.volumes.map(v => [v.volume, v.scan.id]));
   const wesleyVerified = new Map(wesleyVerification.verified.map(v => [v.number, v]));
-  // Later sermons (1788 volumes 5–8): Jackson's numbering 54–108, one or more pinned scans per volume.
+  // Later sermons (1788 volumes 5–8, 1800 volume 9): Jackson's numbering 54–126, one or more pinned scans per volume.
+  // Volume 9 lists its sermons (it lacks Jackson's 115).
   const later = wesleyVerification.later;
   const lc = later.criteria;
   assert.deepEqual(lc, { minCoverage: wc.minCoverage, maxDivineCapitalsPer1000: 1, maxArchaicPer1000: wc.maxArchaicPer1000 });
   const laterScans = new Map(wesleySources.later.volumes.flatMap(v => v.scans.map(s => [s.id, v.volume])));
-  const laterVolumes = new Map(wesleySources.later.volumes.flatMap(v => Array.from({ length: v.sermons[1] - v.sermons[0] + 1 }, (_, k) => [v.sermons[0] + k, v.volume])));
+  const volumeNumbers = v => v.numbers ?? Array.from({ length: v.sermons[1] - v.sermons[0] + 1 }, (_, k) => v.sermons[0] + k);
+  const laterVolumes = new Map(wesleySources.later.volumes.flatMap(v => volumeNumbers(v).map(n => [n, v.volume])));
+  const laterYears = new Map(wesleySources.later.volumes.map(v => [v.volume, v.published ?? wesleySources.later.edition.published]));
   assert.equal(later.checked, laterVolumes.size);
+  assert.ok(!laterVolumes.has(115), "Jackson's 115 is not in the 1800 volume 9");
+  assert.equal(laterYears.get(9), 1800);
   // Re-read OCR of a scan's page images (scripts/ocr-wesley-scan.py) is committed and pinned; a result may use it only if listed.
   const reread = wesleySources.later.volumes.flatMap(v => v.scans.filter(s => s.ocr));
   for (const s of reread) {
@@ -105,7 +114,7 @@ test("only verified sermons are published, each tied to a pinned scan", () => {
   const corrections = JSON.parse(read("scripts/data/wesley-corrections.json")).corrections;
   assert.ok(corrections.length >= 1);
   for (const c of corrections) {
-    const s = wesley.find(s => s.published === 1788 && Number(s.number) === c.sermon);
+    const s = wesley.find(s => s.published !== 1771 && Number(s.number) === c.sermon);
     assert.ok(s, `correction for unpublished Wesley ${c.sermon}`);
     const body = JSON.stringify(JSON.parse(read(`src/data/sermons/bodies/${s.slug}.json`)));
     assert.ok(!body.includes(c.from), `${s.slug}: uncorrected "${c.from}"`);
@@ -113,17 +122,20 @@ test("only verified sermons are published, each tied to a pinned scan", () => {
     assert.ok(rereadText.get(s.volume)?.includes(c.print), `${s.slug}: "${c.print}" not in the re-read 1788 OCR`);
   }
   const laterVerified = new Map(later.verified.map(v => [v.number, v]));
-  assert.equal(manifest.preachers.wesley.later.counts.published, wesley.filter(s => s.published === 1788).length);
+  assert.equal(manifest.preachers.wesley.later.counts.published, wesley.filter(s => s.published !== 1771).length);
+  assert.ok(wesley.filter(s => s.published === 1800).length >= 15, "the 1800 volume 9 sermons are published");
   for (const s of wesley) {
     assert.match(s.slug, /^wesley-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$/, s.slug);
     const n = Number(s.number);
-    if (s.published === 1788) {
-      assert.ok(n >= 54 && n <= 108, s.slug);
+    if (s.published !== 1771) {
+      assert.ok(n >= 54 && n <= 126 && n !== 115, s.slug);
       const v = laterVerified.get(n);
       assert.ok(v, `${s.slug}: not in the verification results`);
       assert.equal(v.words, s.words, s.slug);
       assert.equal(v.volume, s.volume, s.slug);
-      assert.equal(laterVolumes.get(n), s.volume, `${s.slug}: wrong 1788 volume`);
+      assert.equal(laterVolumes.get(n), s.volume, `${s.slug}: wrong later volume`);
+      assert.equal(s.published, laterYears.get(s.volume), `${s.slug}: wrong year for volume ${s.volume}`);
+      assert.ok((s.note ?? "").includes(`checked against the ${s.published} printing`), `${s.slug}: the note must name the printing checked`);
       assert.equal(v.source, s.scan.id, s.slug);
       assert.equal(laterScans.get(s.scan.id), s.volume, `${s.slug}: unpinned scan ${s.scan.id}`);
       assert.ok(s.scan.coverage >= lc.minCoverage, s.slug);
@@ -161,6 +173,8 @@ test("Whitefield sermons are verified against the pinned 1772 scans", () => {
   const c = wfVerification.criteria;
   assert.deepEqual(c, verification.criteria, "Whitefield uses the Spurgeon criteria");
   assert.equal(wfVerification.checked, 59);
+  assert.equal(whitefield.length, 59, "all 59 sermons, Sermon VII with its reviewed Prayer Book Psalter exception");
+  assert.equal(whitefield.find(s => s.number === "7")?.textVersion, "Book of Common Prayer Psalter");
   for (const v of wfVerification.verified) assert.ok(v.coverage >= c.minCoverage && v.case <= c.maxCasePer1000 && v.archaic <= c.maxArchaicPer1000, `Whitefield ${v.number}`);
   for (const vol of wfSources.volumes) {
     assert.match(vol.transcription.sha256, /^[0-9a-f]{64}$/);
@@ -183,27 +197,41 @@ test("Whitefield sermons are verified against the pinned 1772 scans", () => {
   }
 });
 
-test("Maclaren sermons are verified against the pinned 1908 scan", () => {
+test("Maclaren sermons are verified against the pinned scan of each Psalms volume", () => {
   const maclaren = sermons.filter(s => s.preacher === "maclaren");
-  assert.ok(maclaren.length >= 35, `${maclaren.length} Maclaren sermons`);
+  assert.ok(maclaren.length >= 75, `${maclaren.length} Maclaren sermons`);
   assert.equal(manifest.preachers.maclaren.counts.published, maclaren.length);
   const c = mcVerification.criteria;
   assert.ok(c.minCoverage >= 0.98, "modern type: Maclaren needs the higher coverage floor");
   for (const v of mcVerification.verified) assert.ok(v.coverage >= c.minCoverage && v.case <= c.maxCasePer1000 && v.archaic <= c.maxArchaicPer1000, v.title);
-  assert.ok(mcVerification.rejectedSermons.some(r => r.title === "THE PORTRAIT OF THE BRIDE"), "the sermon whose transcription differs from the 1908 printing stays out");
-  const vol = mcSources.volumes[0];
-  const verified = new Map(mcVerification.verified.map(v => [v.position, v]));
+  for (const title of ["THE PORTRAIT OF THE BRIDE", "INVIOLABLE MESSIAHS AND PROPHETS"]) {
+    const r = mcVerification.rejectedSermons.find(r => r.title === title);
+    assert.ok(r && r.coverage < c.minCoverage, `${title}: stays out (below the coverage floor)`);
+    assert.ok(mcSources.volumes.find(v => v.volume === r.volume).rejectedNotes?.[title], `${title}: needs a reviewed reason`);
+  }
+  assert.equal(manifest.preachers.maclaren.rejected.length, mcVerification.rejectedSermons.length);
+  for (const r of manifest.preachers.maclaren.rejected) assert.ok(r.note, `${r.title}: the site needs its reason`);
+  // Numbers run on through both volumes: volume 2's sermons follow all 38 of volume 1's.
+  const volumes = new Map(mcSources.volumes.map(v => [v.volume, v]));
+  const offsets = new Map([[1, 0], [2, 38]]);
+  assert.deepEqual([volumes.get(1).published, volumes.get(2).published], [1908, null], "volume 2's printing is undated");
+  const verified = new Map(mcVerification.verified.map(v => [`${v.volume}/${v.position}`, v]));
   for (const s of maclaren) {
     assert.match(s.slug, /^maclaren-psalms-[a-z0-9]+(-[a-z0-9]+)*$/, s.slug);
-    const v = verified.get(Number(s.number));
+    const vol = volumes.get(s.volume);
+    assert.ok(vol, `${s.slug}: unknown volume ${s.volume}`);
+    const v = verified.get(`${s.volume}/${Number(s.number) - offsets.get(s.volume)}`);
     assert.ok(v, `${s.slug}: not in the verification results`);
     assert.equal(v.words, s.words, s.slug);
     assert.equal(s.scan.id, vol.scan.id, `${s.slug}: unpinned scan`);
+    assert.equal(v.source, vol.scan.id, `${s.slug}: verified against another scan`);
     assert.equal(s.part, vol.part, s.slug);
-    assert.equal(s.published, 1908, s.slug);
+    assert.equal(s.published, vol.published, s.slug);
     assert.ok(s.refs.every(([f]) => Math.floor(f / 1e6) === 19 || Math.floor(f / 1e6) === 66), `${s.slug}: text outside Psalms`);
-    assert.ok(!s.textVersion || s.textVersion === "Revised Version", s.slug);
+    assert.ok(!s.textVersion || ["Revised Version", "Authorised Version and Revised Version"].includes(s.textVersion), s.slug);
   }
+  assert.equal(new Set(maclaren.map(s => s.number)).size, maclaren.length, "Maclaren numbers are unique");
+  assert.ok(maclaren.some(s => s.slug === "maclaren-psalms-a-song-of-deliverance") && maclaren.some(s => s.slug === "maclaren-psalms-a-song-of-deliverance-psalm-56"), "both sermons titled A Song of Deliverance are kept apart");
 });
 
 test("every sermon text is a real KJV passage and the quoted words match it", () => {
@@ -213,9 +241,26 @@ test("every sermon text is a real KJV passage and the quoted words match it", ()
       assert.ok(versesOf(r).length > 0, `${s.slug}: ${r} has no KJV verses`);
     }
     if (!s.refs.length) continue;
-    const share = inOrderShare(words(s.quote.split("The whole verse is:").pop()), words(s.refs.flatMap(versesOf).map(c => kjv.get(c)).join(" ")));
+    // Reviewed exceptions: a text quoted from the Prayer Book Psalter too freely for the KJV check is checked
+    // against the Psalter verses committed in the sources file (pinned to a Gutenberg file by the generator).
+    const pinned = pinnedVersions.get(`${s.preacher}/${s.number}`);
+    if (pinned) {
+      assert.equal(s.textVersion, pinned.version, s.slug);
+      const share = inOrderShare(words(s.quote), words(pinned.text));
+      assert.ok(share >= pinned.minAgreement && pinned.minAgreement >= 0.95, `${s.slug}: quoted text matches the ${pinned.version} ${(share * 100).toFixed(0)}%`);
+      continue;
+    }
+    // A verse printed in both versions (Maclaren: "A.V. and R.V."): the Authorised Version text must match the KJV.
+    const both = s.textVersion === "Authorised Version and Revised Version";
+    const quoted = both ? s.quote.split("(Authorised Version)")[0] : s.quote.split("The whole verse is:").pop();
+    const share = inOrderShare(words(quoted), words(s.refs.flatMap(versesOf).map(c => kjv.get(c)).join(" ")));
     // A text quoted from another version (Wesley's Prayer Book Psalter) is named on the page.
-    assert.ok(share >= (s.textVersion ? 0.65 : 0.8), `${s.slug}: quoted text matches KJV ${(share * 100).toFixed(0)}%`);
+    assert.ok(share >= (s.textVersion && !both ? 0.65 : 0.8), `${s.slug}: quoted text matches KJV ${(share * 100).toFixed(0)}%`);
+  }
+  // Each pinned exception is used by a published sermon.
+  for (const key of pinnedVersions.keys()) {
+    const [preacher, number] = key.split("/");
+    assert.ok(sermons.some(s => s.preacher === preacher && s.number === number), `${key}: pinned text version for an unpublished sermon`);
   }
 });
 

@@ -17,7 +17,7 @@ export function SermonsPanel({ baseUrl, loc, verse, onVerse, onClose }: Props) {
         const [slug, title, number, year, refs, preacher] = data.sermons[i];
         return { slug, title, number, year, ranges, preacher: preacherName(preacher), ref: refs.map(([f, t]) => refText(f, t)).join("; ") };
       })
-      .sort((a, b) => (a.ranges[0][0] - b.ranges[0][0]) || a.year - b.year || (Number(a.number.split("–")[0]) - Number(b.number.split("–")[0])));
+      .sort((a, b) => (a.ranges[0][0] - b.ranges[0][0]) || (a.year ?? 9999) - (b.year ?? 9999) || (Number(a.number.split("–")[0]) - Number(b.number.split("–")[0])));
   }, [data, chapterName]);
   const onVerseCount = verse ? rows.filter(r => coversVerse(r.ranges, verse)).length : 0;
 
@@ -47,7 +47,7 @@ export function SermonsPanel({ baseUrl, loc, verse, onVerse, onClose }: Props) {
                     <span className="group-hover:underline">{r.title}</span>
                     <ChevronRight size={15} aria-hidden="true" className="ml-0.5 inline align-[-2px]" />
                   </a>
-                  <p className="text-xs font-semibold text-[var(--color-text-muted)]">{r.preacher} · No. {r.number} · {r.year} · {r.ref}</p>
+                  <p className="text-xs font-semibold text-[var(--color-text-muted)]">{r.preacher} · No. {r.number}{r.year ? ` · ${r.year}` : ""} · {r.ref}</p>
                   {verses.length > 0 && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       <span className="text-xs font-semibold text-[var(--color-text-muted)]">Text</span>

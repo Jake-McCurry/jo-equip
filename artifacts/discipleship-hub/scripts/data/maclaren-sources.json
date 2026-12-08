@@ -1,15 +1,17 @@
 {
  "edition": {
-  "title": "Expositions of Holy Scripture: The Book of Psalms I. to XLIX.",
-  "imprint": "London: Hodder and Stoughton, 1908",
+  "title": "Expositions of Holy Scripture: The Book of Psalms",
+  "imprint": "London: Hodder and Stoughton, 1908 (Psalms I. to XLIX.); Hartford: S. S. Scranton, undated (Psalms LI. to CXLV.)",
   "series": "Expositions of Holy Scripture",
-  "published": 1908,
-  "note": "Maclaren's sermons as he revised them for his Expositions of Holy Scripture (1904–1910). Only the first Psalms volume is published here so far."
+  "note": "Maclaren's sermons as he revised them for his Expositions of Holy Scripture (1904–1910). Both Psalms volumes are published here: Psalms I. to XLIX. and Psalms LI. to CXLV."
  },
  "volumes": [
   {
    "volume": 1,
    "part": "Psalms I. to XLIX.",
+   "published": 1908,
+   "imprint": "London: Hodder and Stoughton, 1908",
+   "rejectedNotes": {"THE PORTRAIT OF THE BRIDE": "a long passage in the transcription is not in the 1908 printing (90% of the words line up)."},
    "transcription": {
     "gutenberg": 7925,
     "file": "pg7925.txt",
@@ -23,6 +25,28 @@
     "title": "Expositions of Holy Scripture: The Book of Psalms I. to XLIX.",
     "date": "1908",
     "library": "University of Toronto (Victoria College)"
+   }
+  },
+  {
+   "volume": 2,
+   "part": "Psalms LI. to CXLV.",
+   "published": null,
+   "imprint": "Hartford: S. S. Scranton, undated",
+   "why": "No dated scan of this volume is on Internet Archive (searched Dec 2026); Duke's copy of the Scranton reprint binds both Psalms volumes as one. Its printing is undated, so these sermons show no year.",
+   "rejectedNotes": {"INVIOLABLE MESSIAHS AND PROPHETS": "a few lines of the scanned copy fall into the binding and cannot be read, so its wording cannot be fully checked (97.9% of the words line up; 98% is required)."},
+   "transcription": {
+    "gutenberg": 7925,
+    "file": "pg7925.txt",
+    "urls": ["https://gutenberg.pglaf.org/cache/epub/7925/pg7925.txt", "https://www.gutenberg.org/cache/epub/7925/pg7925.txt"],
+    "sha256": "ca79e0cc06ef8dda8f7e139539f6db4e6782d3e0d5a6ebf94773b74b88e37c32"
+   },
+   "scan": {
+    "id": "expositionsofhol41macl",
+    "file": "expositionsofhol41macl_djvu.txt",
+    "md5": "f8ec8929eed7950db72fbc73a9ebebd6",
+    "title": "Expositions of Holy Scripture: Psalms (both volumes, bound as one)",
+    "date": "Hartford: S. S. Scranton, undated",
+    "library": "Duke University Divinity School Library"
    }
   }
  ]

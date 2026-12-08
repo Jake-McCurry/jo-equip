@@ -58,6 +58,8 @@ const carousels: Record<string, { label: string; items: CarouselEntry[] }> = {
       t("Attributes of God", sub("growth", "attributes-of-god")),
       t("Hope", sub("growth", "hope-times-crisis")),
       t("Bible Studies", sub("growth", "bible-study")),
+      t("Faith", sub("growth", "faith")),
+      t("Heart After God", sub("growth", "a-heart-after-god")),
       t("Marriage", sub("growth", "successful-marriage")),
       t("Relationships", sub("growth", "godly-relationships")),
       t("Behavior", sub("growth", "attitude-behavior")),

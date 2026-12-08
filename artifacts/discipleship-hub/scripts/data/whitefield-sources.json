@@ -44,5 +44,23 @@
     "library": "Princeton Theological Seminary Library"
    }
   }
+ ],
+ "textVersions": [
+  {
+   "sermon": 7,
+   "version": "Book of Common Prayer Psalter",
+   "why": "Sermon VII prints Psalm 107:30-31 in the Prayer Book Psalter's wording (Coverdale's version, the Psalter of the 1662 Book of Common Prayer), which agrees with the KJV only 61%. Its text is checked against the pinned Psalter instead (reviewed Dec 2026: it matches word for word).",
+   "psalm": 107,
+   "verses": [30, 31],
+   "text": "Then are they glad, because they are at rest: and so he bringeth them unto the haven where they would be. O that men would therefore praise the Lord for his goodness: and declare the wonders that he doeth for the children of men!",
+   "minAgreement": 0.95,
+   "source": {
+    "title": "The Book of Common Prayer: and The Scottish Liturgy (Project Gutenberg eBook #29622), whose Psalter is that of the 1662 Book of Common Prayer",
+    "gutenberg": 29622,
+    "file": "pg29622.txt",
+    "urls": ["https://gutenberg.pglaf.org/cache/epub/29622/pg29622.txt", "https://www.gutenberg.org/cache/epub/29622/pg29622.txt"],
+    "sha256": "ca6752868c55970f0d38d3710030b70e170195e65d6a13ec6f097b2a71e63528"
+   }
+  }
  ]
 }

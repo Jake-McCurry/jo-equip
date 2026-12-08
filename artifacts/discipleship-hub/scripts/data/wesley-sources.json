@@ -35,7 +35,7 @@
   }
  ],
  "later": {
-  "edition": {"title": "Sermons on Several Occasions", "imprint": "London: New Chapel, City-Road, 1788", "volumes": "5–8", "published": 1788, "numbering": "Thomas Jackson's edition of Wesley's Works (London, 1872), sermons 54–108"},
+  "edition": {"title": "Sermons on Several Occasions", "imprint": "London: New Chapel, City-Road, 1788", "volumes": "5–9", "published": 1788, "numbering": "Thomas Jackson's edition of Wesley's Works (London, 1872), sermons 54–126 (115 is not in volume 9)"},
   "transcription": {"publisher": "Christian Classics Ethereal Library", "page": "https://ccel.org/ccel/wesley/sermons", "url": "https://www.ccel.org/ccel/w/wesley/sermons/cache/sermons.txt", "basis": "the text of Thomas Jackson's edition (London, 1872)", "rights": "Public Domain", "file": "ccel-sermons.txt", "sha256": "883dd705fa14ee7bb70b14b03c85b021f3c1ed04212d93f0492708d852944784"},
   "volumes": [
    { "volume": 5, "sermons": [54, 66], "scans": [
@@ -53,7 +53,22 @@
    { "volume": 8, "sermons": [95, 108], "scans": [
     {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 8", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8_djvu.txt", "md5": "c95864408c849bf6c7eaf6ebe478f791"},
     {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8", "title": "Sermons on several occasions. By John Wesley, ... 1788: Vol 8", "date": "1788", "library": "Eighteenth Century microfilm (ESTC T17802)", "ocr": {"by": "scripts/ocr-wesley-scan.py", "engine": "tesseract 5.5.0", "threshold": 40, "images": {"file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8_jp2.zip", "md5": "a8f0cb58124afb60edf144197cd62e30"}}, "file": "wesley-ocr/bim_eighteenth-century_sermons-on-several-occas_wesley-john_1788_8.tesseract.txt.gz", "md5": "635d0a91a0b41dbad0a81ee9db093842"}
+   ] },
+   { "volume": 9, "sermons": [109, 126], "numbers": [109, 110, 111, 112, 113, 114, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126],
+     "published": 1800, "imprint": "London: G. Story, 1800",
+     "note": "Printed after Wesley's death. Its 17 sermons are Jackson's 109-114 and 116-126 (contents page of the scan); Jackson's 115 is not in it.",
+     "scans": [
+    {"id": "sermonsonseveral09wesliala", "title": "Sermons on several occasions, volume 9", "date": "1800", "library": "University of California Libraries", "file": "sermonsonseveral09wesliala_djvu.txt", "md5": "7d6db1daf1829cc52f73631eb13033b7"},
+    {"id": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1800_9", "title": "Sermons on several occasions. By John Wesley, ... Vol. IX. 1800", "date": "1800", "library": "Eighteenth Century microfilm", "file": "bim_eighteenth-century_sermons-on-several-occas_wesley-john_1800_9_djvu.txt", "md5": "32d184cb6cfba7f8114563de6d5cd86f"}
    ] }
+  ],
+  "textVersions": [
+   {"sermon": 121, "version": "Book of Common Prayer Psalter",
+    "why": "Sermon 121 quotes Psalm 73:20 in the Prayer Book Psalter's wording (where it is verse 19), which agrees with the KJV only 50%. Its text is checked against the pinned Psalter instead (reviewed Dec 2026: every word is in the Psalter verse, which begins \"Yea,\").",
+    "psalm": 73, "verses": [19],
+    "text": "Yea, even like as a dream when one awaketh: so shalt thou make their image to vanish out of the city.",
+    "minAgreement": 0.95,
+    "source": {"title": "The Book of Common Prayer: and The Scottish Liturgy (Project Gutenberg eBook #29622), whose Psalter is that of the 1662 Book of Common Prayer", "gutenberg": 29622, "file": "pg29622.txt", "urls": ["https://gutenberg.pglaf.org/cache/epub/29622/pg29622.txt", "https://www.gutenberg.org/cache/epub/29622/pg29622.txt"], "sha256": "ca6752868c55970f0d38d3710030b70e170195e65d6a13ec6f097b2a71e63528"}}
   ]
  }
 }

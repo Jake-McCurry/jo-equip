@@ -101,6 +101,22 @@ export function passageCopyText(block: Block): string {
   return base;
 }
 
+/** Printed citation for a passage, e.g. "Genesis 2:24, BSB". */
+export function passageCitation(block: Pick<Block, "reference" | "translation">): string {
+  return `${block.reference ?? ""}${block.translation ? `, ${block.translation}` : ""}`;
+}
+
+/**
+ * Clipboard text for a reader's own highlight: the selected wording, followed by
+ * the citation of every passage the highlight touches unless it already includes it.
+ */
+export function selectionCopyText(selected: string, citations: string[]): string {
+  const text = selected.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (!text) return "";
+  const missing = Array.from(new Set(citations)).filter(c => !text.includes(c.split(",")[0].trim()));
+  return missing.length ? `${text}\n—${missing.join("; ")}` : text;
+}
+
 export function topicCopyText(groupTitle: string, topic: Topic): string {
   return [`${groupTitle}: ${topic.title}`, ...topic.blocks.map(passageCopyText)].join("\n\n");
 }

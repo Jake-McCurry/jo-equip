@@ -99,7 +99,14 @@
 .pg-status.is-on { opacity: 1; transform: translate(-50%, 0); }
 .pg-status.is-warn { background: #7a3a0a; }
 
+.pg-selcopy { position: fixed; transform: translateX(-50%); z-index: 61; display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 44px; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--pg-navy); color: #fbf7ee;
+  font-family: var(--pg-body); font-weight: 700; font-size: .95rem; cursor: pointer; box-shadow: 0 6px 18px rgba(19,41,75,.28); }
+.pg-selcopy:hover { background: #0d1f3a; }
+.pg-quote::selection, .pg-p::selection, .pg-ref::selection { background: #f6d9b8; }
+
 @media print {
+  .pg-selcopy { display: none !important; }
   body:has(.pg-root) > *:not(main), body:has(.pg-root) footer, body:has(.pg-root) .skip-to-content { display: none !important; }
   .pg-index, .pg-indextoggle, .pg-actions, .pg-status { display: none !important; }
   .pg-root, .pg-reading { background: #fff; padding: 0; }

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   validateBook, splitPassage, passageCopyText, bibleHref,
-  viewToHash, hashToView, parseSaved, toggleSaved, unwrap,
+  viewToHash, hashToView, parseSaved, toggleSaved, unwrap, selectionCopyText, passageCitation,
 } from "../src/components/promises/promise-utils.ts";
 
 const bytes = readFileSync(new URL("../public/promises/book.json", import.meta.url));
@@ -100,4 +100,14 @@ test("passages in every topic are in canonical Bible order", async () => {
       assert.ok(ok, `${t.id}: ${t.blocks[i - 1].reference} before ${t.blocks[i].reference}`);
     }
   }
+});
+
+test("a highlighted part of a verse copies with its reference", () => {
+  const b = passages.find(x => x.translation === "BSB");
+  const cite = passageCitation(b);
+  assert.equal(selectionCopyText("  one flesh  ", [cite]), `one flesh\n—${cite}`);
+  assert.equal(selectionCopyText(`one flesh\n—${b.reference}\nBSB`, [cite]), `one flesh\n—${b.reference}\nBSB`);
+  assert.equal(selectionCopyText("a\n\nb", ["John 3:16, NET", "Romans 8:28, NIV"]), "a\n\nb\n—John 3:16, NET; Romans 8:28, NIV");
+  assert.equal(selectionCopyText("   ", [cite]), "");
+  assert.equal(selectionCopyText("intro words", []), "intro words");
 });

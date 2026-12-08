@@ -20,3 +20,9 @@ Preserve the workbook's custom Google spreadsheet extensions when editing the Ex
 **Why:** A plain openpyxl save drops unknown extensions. Transplanting edited worksheet XML alone can also introduce style indices absent from the original style table.
 
 **How to apply:** Preserve untouched ZIP members and original custom sheet metadata; keep modified worksheet data and its style table consistent. Reload the final workbook and compare historical rows and tabs before uploading; verify the uploaded checksum.
+
+To check what is on staging/main, use the GitHub integration (compare `main...staging`, closed PRs for merge dates) rather than `git fetch`, which the workspace blocks; local `origin/*` refs can be stale. Map each checkpoint to the first staging→main merge that contains it with `git merge-base --is-ancestor`.
+
+**Why:** In December 2026 local refs lagged the remote by a merge, and fetch required a Git-safety override.
+
+**How to apply:** Every change-log update that reports merge or publication status.

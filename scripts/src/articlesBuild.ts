@@ -196,7 +196,7 @@ const LOCAL_IMAGE_MIME: Record<string, string> = {
  * slug-mapped articles rebuilt through the generic articles:build command. */
 export function prepareAttributesLocalHtml(rawHtml: string): string {
   const withImages = rawHtml.replace(
-    /src=(["'])(\/images\/articles\/attributes-of-god\/[^"']+)\1/gi,
+    /src=(["'])(\/images\/articles\/[a-z0-9-]+\/[^"']+)\1/gi,
     (_match, quote: string, publicPath: string) => {
       const imagePath = resolve(
         ROOT,

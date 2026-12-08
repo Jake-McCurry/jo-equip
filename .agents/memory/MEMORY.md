@@ -71,3 +71,4 @@
 - [Bible reader tappable-text modes](bible-reader-inline-modes.md) — tappable text is span[role=button] inline-block (never <button>, blocks copy); alternate modes must keep that box.
 - [JesusOnline Equip rebrand](brand-rename-jesus-online-equip.md) — "JesusOnline" is always one word; staged brief-by-brief rename; titles/meta/JSON-LD/body keep JO EQUIP until a brief covers them.
 - [Cloudflare asset file limit](cloudflare-asset-file-limit.md) — CF caps static files per version (Free 20k, Paid 100k); builds pass then upload fails; user chose Paid.
+- [Growth docx series import](growth-docx-series-import.md) — config-driven Word importer; verify word-for-word; Prayer picture-tables transcribed; old Adventure URLs 301.

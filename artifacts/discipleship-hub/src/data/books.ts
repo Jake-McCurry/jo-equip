@@ -10,6 +10,12 @@ export interface BookEdition {
   coverId: string;
   language: string;
   languageCode: string;
+  /** Label shown above the edition title, written in the edition's language. */
+  editionLabel: string;
+  /** Short note about the downloads, written in the edition's language. */
+  summary: string;
+  /** Cover image alt-text suffix in the edition's language, e.g. "portada del libro". */
+  coverAltSuffix: string;
   title: string;
   cover: string;
   downloads: BookDownload[];
@@ -125,6 +131,9 @@ const bookCatalog: Book[] = [
         coverId: "extraordinary-evangelism-student-guide-es",
         language: "Spanish",
         languageCode: "es",
+        editionLabel: "Edición en español",
+        summary: "Cada tamaño incluye un PDF interior de 45 páginas y el PDF correspondiente de la cubierta completa para impresión.",
+        coverAltSuffix: "portada del libro",
         title: "Equipándote para alcanzar a otros con el evangelio de Jesucristo — Guía del estudiante",
         cover: "/books/covers/extraordinary-evangelism-student-guide-es.jpg",
         downloads: [
@@ -155,6 +164,25 @@ const bookCatalog: Book[] = [
             details: "1 page",
             size: "2.0 MB",
             pdf: "/books/extraordinary-evangelism-student-guide-es-a4-cover.pdf",
+          },
+        ],
+      },
+      {
+        coverId: "extraordinary-evangelism-student-guide-fr",
+        language: "French",
+        languageCode: "fr",
+        editionLabel: "Édition française",
+        summary: "Un seul PDF de 53 pages, de la couverture à la quatrième de couverture.",
+        coverAltSuffix: "couverture du livre",
+        title: "Une Évangélisation Extraordinaire : vous donner les moyens de parler de Christ à vos amis — Guide du participant",
+        cover: "/books/covers/extraordinary-evangelism-student-guide-fr.jpg",
+        downloads: [
+          {
+            label: "Complete PDF",
+            format: "Letter size with cover",
+            details: "53 pages",
+            size: "1.8 MB",
+            pdf: "/books/extraordinary-evangelism-student-guide-fr.pdf",
           },
         ],
       },

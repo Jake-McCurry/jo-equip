@@ -330,6 +330,27 @@ export default {
        * article 301s to the preferred split article. */
       "/categories/church/become-growing-church/an-attractive-and-inviting-church":
         "/categories/church/become-growing-church/an-attractive-church",
+      /* Dec 2026: The Adventure of Living with Jesus was replaced by the
+       * ministry's revised 10-lesson edition; each retired lesson 301s to
+       * the new lesson that covers the same subject. */
+      "/categories/growth/adventure-living-jesus/introduction":
+        "/categories/growth/adventure-living-jesus/begin-the-adventure",
+      "/categories/growth/adventure-living-jesus/becoming-a-new-person-in-christ":
+        "/categories/growth/adventure-living-jesus/citizen-of-heaven",
+      "/categories/growth/adventure-living-jesus/the-holy-spirit-gods-gift-to-you":
+        "/categories/growth/adventure-living-jesus/the-holy-spirit-your-constant-companion",
+      "/categories/growth/adventure-living-jesus/faith-the-key-to-walking-in-the-spirit":
+        "/categories/growth/adventure-living-jesus/walking-by-faith-not-by-feelings",
+      "/categories/growth/adventure-living-jesus/the-bible-gods-love-letter-to-you":
+        "/categories/growth/adventure-living-jesus/gods-word-your-road-map",
+      "/categories/growth/adventure-living-jesus/prayer-talking-to-your-heavenly-father":
+        "/categories/growth/adventure-living-jesus/prayer-your-ongoing-conversation-with-god",
+      "/categories/growth/adventure-living-jesus/citizens-of-heaven-gods-family-and-you":
+        "/categories/growth/adventure-living-jesus/belonging-to-gods-family",
+      "/categories/growth/adventure-living-jesus/obedience-running-to-win":
+        "/categories/growth/adventure-living-jesus/living-a-life-of-purpose",
+      "/categories/growth/adventure-living-jesus/next-steps-for-your-spiritual-growth":
+        "/categories/growth/adventure-living-jesus/continuing-with-jesus",
     };
     /* Aug 2026: the whole "/channels" section was renamed to "/categories".
      * Normalize old paths BEFORE the MOVED lookup so every legacy URL —

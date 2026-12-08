@@ -379,9 +379,11 @@ const heroTitle = splitTitle(article.title);
             return (
               <div class="overflow-x-auto">
                 <table>
-                  <thead>
-                    <tr>{b.headers.map(header => <th scope="col" set:html={withBaseLinks(header)} />)}</tr>
-                  </thead>
+                  {b.headers.length > 0 && (
+                    <thead>
+                      <tr>{b.headers.map(header => <th scope="col" set:html={withBaseLinks(header)} />)}</tr>
+                    </thead>
+                  )}
                   <tbody>
                     {b.rows.map(row => (
                       <tr>{row.map(cell => <td set:html={withBaseLinks(cell)} />)}</tr>

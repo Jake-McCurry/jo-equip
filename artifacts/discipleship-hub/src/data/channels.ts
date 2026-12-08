@@ -45,6 +45,18 @@ export interface SubTopicItem {
    */
   seoTitle?: string;
   seoDescription?: string;
+  /**
+   * Restricts which standard chips (Video / PDF / App) the list shows for this
+   * item. Omit to show all three (unavailable ones render greyed out).
+   */
+  buttons?: ("video" | "pdf" | "app")[];
+  /** Label for the button that opens `resourcePath` (default "Read"). */
+  resourceLabel?: string;
+  /**
+   * Direct file downloads (e.g. PowerPoint presentations), each rendered as
+   * its own download button. Items with downloads show no Video/PDF/App chips.
+   */
+  downloads?: { label: string; href: string; filename: string; size: string; lang?: string }[];
   /** Optional per-item external link overrides. */
   links?: {
     pdf?: string;
@@ -70,6 +82,8 @@ export interface SubTopic {
   coverId?: string;
   /** When true, the list page renders items without the leading "1. 2. 3." number badges. */
   hideNumbers?: boolean;
+  /** Plural noun for this topic's items in the list heading and parent card (default "Articles"). */
+  itemsLabel?: string;
   /** When set, this sub-topic is a child of another sub-topic. Children are hidden
    *  from the channel index grid; their parent's detail page lists them as cards.
    *  Direct child URLs still work so previously-published links don't 404. */
@@ -151,7 +165,7 @@ export const subTopics: SubTopic[] = [
   //   01 make-multiply-disciples-newsletter
   //   02 total-life-discipleship-principles  (kept ID, renamed to "Total Life Discipleship")
   //   03 become-growing-church
-  //   04 share-jesus  (parent of understanding-evangelism, sharing-your-faith, next-steps-new-believers)
+  //   04 share-jesus  (parent of understanding-evangelism, sharing-your-faith, next-steps-new-believers, lead-them-to-christ, evangelism-training)
   //   05 sermon-toolbox  (intro-only placeholder — content list pending)
   //   06 bible-mastery  (parent of bible-study-methods, joshua-nations-online-bible-training, survey-of-the-bible, bibleproject)
   //   07 disciple-making-movement  (renamed "Disciple Making Movement (Joshua Nations)")
@@ -322,6 +336,31 @@ export const subTopics: SubTopic[] = [
       { number: 1, title: 'How to Use the "Jesus\u2019 Resurrection and You" Video to Share Christ', articleId: 'share-christ-jesus-resurrection-and-you', links: { video: 'https://jesusonline.com/receive-jesus/jesus-resurrection-and-you/' } },
       { number: 2, title: 'How to Use "The Gift of Heaven" Video to Share Christ', articleId: 'share-christ-the-gift-of-heaven', links: { video: 'https://jesusonline.com/receive-jesus/the-gift-of-heaven/' } },
       { number: 3, title: 'How to Use the "Is Jesus Relevant To You?" Video to Share Christ', articleId: 'share-christ-is-jesus-relevant-to-you', videoId: 'e0jMauxD1Y0', videoPlaylistId: 'meet-jesus' },
+    ],
+  },
+  /* ── EVANGELISM TRAINING (5th Share Jesus card) ──
+     Dave Chapman's Extraordinary Evangelism course (Dec 2026): the training
+     presentation in three languages plus the two EE books. The PowerPoint
+     files were re-compressed for download (images only; slides unchanged). */
+  {
+    id: 'evangelism-training',
+    channelId: 'church',
+    parentId: 'share-jesus',
+    name: 'Evangelism Training',
+    description: 'Train believers to share the gospel with Extraordinary Evangelism.',
+    itemsLabel: 'Resources',
+    items: [
+      {
+        number: 1,
+        title: 'Extraordinary Evangelism (EE) Presentation',
+        downloads: [
+          { label: 'English', lang: 'en', size: '2.5 MB', href: '/downloads/extraordinary-evangelism/extraordinary-evangelism-presentation-en.pptx', filename: 'Extraordinary Evangelism Presentation.pptx' },
+          { label: 'Français', lang: 'fr', size: '3.2 MB', href: '/downloads/extraordinary-evangelism/extraordinary-evangelism-presentation-fr.pptx', filename: 'Évangélisation extraordinaire.pptx' },
+          { label: 'Español', lang: 'es', size: '1.0 MB', href: '/downloads/extraordinary-evangelism/extraordinary-evangelism-presentation-es.pptx', filename: 'Evangelismo extraordinario.pptx' },
+        ],
+      },
+      { number: 2, title: 'Extraordinary Evangelism: A Student Guide', resourcePath: '/books/extraordinary-evangelism-student-guide', resourceLabel: 'View Book', bookId: 'extraordinary-evangelism-student-guide', buttons: ['pdf'] },
+      { number: 3, title: 'Extraordinary Evangelism', resourcePath: '/books/extraordinary-evangelism', resourceLabel: 'View Book', bookId: 'extraordinary-evangelism', buttons: ['pdf'] },
     ],
   },
   /* ── SERMON TOOLBOX ──
@@ -967,15 +1006,16 @@ export const subTopics: SubTopic[] = [
     name: 'The Adventure of Living with Jesus (Basic Discipleship)',
     description: 'Equip new believers with essential truths about new life with Jesus.',
     items: [
-      { number: 1, title: 'Introduction', articleId: 'introduction', links: { app: 'https://app.jesusonline.com/post/60100-1-introduction' } },
-      { number: 2, title: 'Becoming a New Person in Christ', articleId: 'becoming-a-new-person-in-christ', links: { app: 'https://app.jesusonline.com/post/60101-1-becoming-a-new-person-in-christ' } },
-      { number: 3, title: 'The Holy Spirit - God\'s Gift to you', articleId: 'the-holy-spirit-gods-gift-to-you', links: { app: 'https://app.jesusonline.com/post/60102-2-the-holy-spirit-gods-gift-to-you' } },
-      { number: 4, title: 'Faith - The Key to Walking in the Spirit', articleId: 'faith-the-key-to-walking-in-the-spirit', links: { app: 'https://app.jesusonline.com/post/60103-3-faith-the-key-to-walking-in-the-spirit' } },
-      { number: 5, title: 'The Bible - God\'s Love Letter to You!', articleId: 'the-bible-gods-love-letter-to-you', links: { app: 'https://app.jesusonline.com/post/60104-4-the-bible-gods-love-letter-to-you' } },
-      { number: 6, title: 'Prayer - Talking to Your Heavenly Father', articleId: 'prayer-talking-to-your-heavenly-father', links: { app: 'https://app.jesusonline.com/post/60105-5-prayer-talking-to-your-heavenly-father' } },
-      { number: 7, title: 'Citizens of Heaven - God\'s Family…and You!', articleId: 'citizens-of-heaven-gods-family-and-you', links: { app: 'https://app.jesusonline.com/post/60106-6-citizens-of-heaven-gods-familyand-you' } },
-      { number: 8, title: 'Obedience - Running to Win', articleId: 'obedience-running-to-win', links: { app: 'https://app.jesusonline.com/post/60107-7-obedience-running-to-win' } },
-      { number: 9, title: 'Next Steps for Your Spiritual Growth', articleId: 'next-steps-for-your-spiritual-growth', links: {} },
+      { number: 1, title: 'Begin the Adventure', articleId: 'begin-the-adventure' },
+      { number: 2, title: 'Citizen of Heaven', articleId: 'citizen-of-heaven' },
+      { number: 3, title: 'Your New Identity in Christ', articleId: 'your-new-identity-in-christ' },
+      { number: 4, title: 'The Holy Spirit — Your Constant Companion', articleId: 'the-holy-spirit-your-constant-companion' },
+      { number: 5, title: 'Walking by Faith, Not by Feelings', articleId: 'walking-by-faith-not-by-feelings' },
+      { number: 6, title: 'God’s Word — Your Road Map', articleId: 'gods-word-your-road-map' },
+      { number: 7, title: 'Prayer — Your Ongoing Conversation with God', articleId: 'prayer-your-ongoing-conversation-with-god' },
+      { number: 8, title: 'Belonging to God’s Family', articleId: 'belonging-to-gods-family' },
+      { number: 9, title: 'Living a Life of Purpose', articleId: 'living-a-life-of-purpose' },
+      { number: 10, title: 'Continuing with Jesus', articleId: 'continuing-with-jesus' },
     ],
   },
   {
@@ -1379,19 +1419,57 @@ export const subTopics: SubTopic[] = [
     ],
   },
   {
+    id: 'a-heart-after-god',
+    channelId: 'growth',
+    name: 'A Heart After God',
+    description: 'Help others guard the heart and grow in wholehearted love for God.',
+    formats: ['book'],
+    bookId: 'a-heart-after-god',
+    items: [
+      { number: 1, title: 'The Restless Heart', articleId: 'the-restless-heart' },
+      { number: 2, title: 'The Heart Reflects the Person', articleId: 'the-heart-reflects-the-person' },
+      { number: 3, title: 'God Looks at the Heart', articleId: 'god-looks-at-the-heart' },
+      { number: 4, title: 'Understanding the Inner Life of the Heart', articleId: 'understanding-the-inner-life-of-the-heart' },
+      { number: 5, title: 'The Need for a New Heart', articleId: 'the-need-for-a-new-heart' },
+      { number: 6, title: 'Adoption and Fellowship — The Journey Begins', articleId: 'adoption-and-fellowship-the-journey-begins' },
+      { number: 7, title: 'Relationship, Wholeheartedness, and Passion', articleId: 'relationship-wholeheartedness-and-passion' },
+      { number: 8, title: 'The Holy Spirit and the Transformation of the Heart', articleId: 'the-holy-spirit-and-the-transformation-of-the-heart' },
+      { number: 9, title: 'A Heart That Remains', articleId: 'a-heart-that-remains' },
+    ],
+  },
+  {
+    id: 'faith',
+    channelId: 'growth',
+    name: 'Faith',
+    description: 'Help others believe God for the impossible.',
+    items: [
+      { number: 1, title: 'Introduction: Believing God for the Impossible', articleId: 'introduction' },
+      { number: 2, title: 'What Is Faith?', articleId: 'what-is-faith' },
+      { number: 3, title: 'The Honest Cry of Faith', articleId: 'the-honest-cry-of-faith' },
+      { number: 4, title: 'Stepping Out on His Word', articleId: 'stepping-out-on-his-word' },
+      { number: 5, title: 'Faith Rests on Who God Is', articleId: 'faith-rests-on-who-god-is' },
+      { number: 6, title: 'Holding to His Promises by Faith', articleId: 'holding-to-his-promises-by-faith' },
+      { number: 7, title: 'Daily Dependence for the Next Step', articleId: 'daily-dependence-for-the-next-step' },
+      { number: 8, title: 'The Holy Spirit’s Role in Faith', articleId: 'the-holy-spirits-role-in-faith' },
+      { number: 9, title: 'The Adversary’s Opposition to Faith', articleId: 'the-adversarys-opposition-to-faith' },
+      { number: 10, title: 'Faith’s Supernatural Resources', articleId: 'faiths-supernatural-resources' },
+      { number: 11, title: 'Growing in Faith', articleId: 'growing-in-faith' },
+    ],
+  },
+  {
     id: 'prayer',
     channelId: 'growth',
     name: 'Prayer',
     description: 'Lead others into an effective prayer life.',
     items: [
-      { number: 1, title: 'What is Prayer?', articleId: 'what-is-prayer', links: { app: 'https://app.jesusonline.com/post/23101-what-is-prayer' } },
+      { number: 1, title: 'What Is Prayer?', articleId: 'what-is-prayer', links: { app: 'https://app.jesusonline.com/post/23101-what-is-prayer' } },
       { number: 2, title: 'Why Pray?', articleId: 'why-pray', links: { app: 'https://app.jesusonline.com/post/23102-why-pray' } },
       { number: 3, title: 'Prayer and Fasting', articleId: 'prayer-and-fasting', links: { app: 'https://app.jesusonline.com/post/23103-prayer-and-fasting' } },
       { number: 4, title: 'A.C.T.S. of Prayer', articleId: 'a-c-t-s-of-prayer', links: { app: 'https://app.jesusonline.com/post/23501-a-c-t-s-of-prayer' } },
-      { number: 5, title: 'Praying God’s Names', articleId: 'praying-gods-names', links: { app: 'https://app.jesusonline.com/post/23511-praying-gods-names' } },
-      { number: 6, title: 'Prayers in the Bible', articleId: 'prayers-in-the-bible', links: { app: 'https://app.jesusonline.com/post/23521-prayers-in-the-bible' } },
-      { number: 7, title: 'Five Prayers of Repentance', articleId: 'five-prayers-of-repentance', links: { app: 'https://app.jesusonline.com/post/23531-five-prayers-of-repentance' } },
-      { number: 8, title: 'Pray Without Ceasing', articleId: 'pray-without-ceasing', links: { app: 'https://app.jesusonline.com/post/23541-pray-without-ceasing' } },
+      { number: 5, title: 'Five Prayers of Repentance', articleId: 'five-prayers-of-repentance', links: { app: 'https://app.jesusonline.com/post/23531-five-prayers-of-repentance' } },
+      { number: 6, title: 'Pray Without Ceasing', articleId: 'pray-without-ceasing', links: { app: 'https://app.jesusonline.com/post/23541-pray-without-ceasing' } },
+      { number: 7, title: 'Prayers in the Bible', articleId: 'prayers-in-the-bible', links: { app: 'https://app.jesusonline.com/post/23521-prayers-in-the-bible' } },
+      { number: 8, title: 'Praying God’s Names', articleId: 'praying-gods-names', links: { app: 'https://app.jesusonline.com/post/23511-praying-gods-names' } },
       { number: 9, title: 'My Prayer List', articleId: 'my-prayer-list', links: { app: 'https://app.jesusonline.com/post/23590-my-prayer-list' } },
       { number: 10, title: 'Waiting on God by Andrew Murray (31-Day Devotional)', resourcePath: '/categories/growth/waiting-on-god' },
     ],

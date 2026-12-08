@@ -68,6 +68,6 @@
 - [Whitefield/Maclaren sermon sources](whitefield-maclaren-sermon-sources.md) — thresholds, known exclusions, modern-licence findings; user prefers Bible tools over more sermons.
 - [Bible tools roadmap](bible-tools-roadmap.md) — user prefers Bible tools over more content; Nave's topical index deferred to a later list.
 - [Easton dictionary source](easton-dictionary-source.md) — SWORD zLD module; bare-number refs mislinked to Genesis; Æ in KJV; 1893 scan for spot-check.
-- [Bible reader tappable-text modes](bible-reader-inline-modes.md) — verse buttons are atomic inline boxes; alternate render modes must copy that box or the chapter reflows.
+- [Bible reader tappable-text modes](bible-reader-inline-modes.md) — tappable text is span[role=button] inline-block (never <button>, blocks copy); alternate modes must keep that box.
 - [JesusOnline Equip rebrand](brand-rename-jesus-online-equip.md) — "JesusOnline" is always one word; staged brief-by-brief rename; titles/meta/JSON-LD/body keep JO EQUIP until a brief covers them.
 - [Cloudflare asset file limit](cloudflare-asset-file-limit.md) — CF caps static files per version (Free 20k, Paid 100k); builds pass then upload fails; user chose Paid.

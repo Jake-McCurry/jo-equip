@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef } from "react";
-import { AlertCircle, BookA, Bookmark, BookmarkCheck, ChevronRight, Languages, StickyNote } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from "react";
+import { AlertCircle, BookA, Bookmark, BookmarkCheck, Check, ChevronRight, Copy, Languages, StickyNote } from "lucide-react";
 import type { DictIndex } from "@/components/bible-dictionary/dictionary-data";
 import { chapterMarks, segmentByMarks } from "./dictionary-marks";
 import { getNextChapter } from "./catalog";
@@ -7,6 +8,26 @@ import { refLabel, translationLabel, washFor, type Location, type Passage } from
 import type { VerseRecord } from "./study-storage";
 import { scrollToPassage } from "./passage-scroll";
 import { alignKjv, segmentKjv, type KjvTag } from "./strongs-align";
+import { copyToClipboard, verseCopyText } from "./verse-copy";
+
+/** True when the reader has drag-highlighted text; a tap that ends a highlight must not toggle anything. */
+const hasTextSelection = () => !!window.getSelection()?.toString().trim();
+
+/**
+ * Tappable inline text. A <span role="button"> rather than a <button>, because browsers do not
+ * let people drag-select text inside or across <button> elements.
+ */
+function Tap({ onActivate, className, children, ...aria }: {
+  onActivate: () => void; className: string; children: ReactNode;
+  "aria-label": string; "aria-pressed"?: boolean; "aria-current"?: "true"; style?: CSSProperties;
+}) {
+  const onClick = (e: MouseEvent) => { if (hasTextSelection()) return; e.stopPropagation(); onActivate(); };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault(); e.stopPropagation(); onActivate();
+  };
+  return <span role="button" tabIndex={0} onClick={onClick} onKeyDown={onKeyDown} className={`${className} cursor-pointer select-text`} {...aria}>{children}</span>;
+}
 
 type Props = {
   loc: Location;
@@ -36,8 +57,47 @@ export function PassageView({ loc, navigationId, passage, loading, error, onRetr
   const tagged = strongs?.on ? strongs.tags : null;
   const marks = useMemo(() => (dictionary.on && dictionary.index && passage ? chapterMarks(dictionary.index, `${loc.book} ${loc.chapter}`, passage.verses) : null),
     [dictionary.on, dictionary.index, passage, loc.book, loc.chapter]);
+  // Drag-highlighting across verses offers a one-click copy of the whole verses touched.
+  const scriptureRef = useRef<HTMLDivElement>(null);
+  const [dragCopy, setDragCopy] = useState<{ text: string; label: string; top: number; left: number } | null>(null);
+  const [dragCopied, setDragCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const root = scriptureRef.current, sel = window.getSelection();
+        if (!root || !passage || !sel || sel.isCollapsed || sel.rangeCount === 0 || !sel.toString().trim()) { setDragCopy(null); return; }
+        const range = sel.getRangeAt(0);
+        if (!root.contains(range.commonAncestorContainer)) { setDragCopy(null); return; }
+        const nums = Array.from(root.querySelectorAll<HTMLElement>("[data-verse]")).filter(el => range.intersectsNode(el)).map(el => Number(el.dataset.verse));
+        const verses = passage.verses.filter(v => nums.includes(v.verse));
+        const text = verseCopyText(loc.book, loc.chapter, translationLabel(loc.translation), verses);
+        const rect = range.getBoundingClientRect();
+        if (!text || (rect.width === 0 && rect.height === 0)) { setDragCopy(null); return; }
+        const label = text.slice(text.lastIndexOf("\n—") + 2).replace(/ \(.*\)$/, "");
+        const half = 110;
+        const left = Math.min(window.innerWidth - half - 8, Math.max(half + 8, rect.left + rect.width / 2));
+        const top = rect.bottom + 56 > window.innerHeight ? Math.max(8, rect.top - 56) : rect.bottom + 10;
+        setDragCopy(prev => (prev && prev.text === text ? { ...prev, top, left } : { text, label, top, left }));
+      });
+    };
+    document.addEventListener("selectionchange", update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { cancelAnimationFrame(frame); document.removeEventListener("selectionchange", update); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, [passage, loc.book, loc.chapter, loc.translation]);
+  useEffect(() => { setDragCopied(false); setCopyError(""); }, [dragCopy?.text]);
+  const copyDragged = async () => {
+    if (!dragCopy) return;
+    const ok = await copyToClipboard(dragCopy.text);
+    if (ok) { setDragCopied(true); window.setTimeout(() => setDragCopied(false), 2000); }
+    else setCopyError("Your browser blocked copying. Press Ctrl+C (⌘C on Mac) to copy the highlighted text.");
+  };
+
   const vnum = (v: number, isSel: boolean, label: string) => (
-    <button type="button" onClick={() => onSelect(v)} aria-pressed={isSel} aria-label={`Select ${label}`} className="br-vnum-btn"><sup className="br-vnum">{v}</sup></button>
+    <Tap onActivate={() => onSelect(v)} aria-pressed={isSel} aria-label={`Select ${label}`} className="br-vnum-btn"><sup className="br-vnum select-none">{v}</sup></Tap>
   );
 
   return (
@@ -90,7 +150,7 @@ export function PassageView({ loc, navigationId, passage, loading, error, onRetr
           )}
           {strongs?.on && strongs.error && <p role="alert" className="mt-2 text-sm font-semibold text-[var(--color-action-warm)]">{strongs.error}</p>}
           {strongs?.on && !strongs.tags && !strongs.error && <p role="status" className="mt-2 text-sm text-[var(--color-text-muted)]">Loading Strong’s numbers…</p>}
-          <div className="br-scripture mt-5">
+          <div ref={scriptureRef} className="br-scripture mt-5">
             {passage.verses.map(v => {
               const rec = records.find(r => r.verse === v.verse);
               const isSel = selected === v.verse;
@@ -98,11 +158,11 @@ export function PassageView({ loc, navigationId, passage, loading, error, onRetr
               if (tagged) {
                 const segments = segmentKjv(v.text, alignKjv(v.text, tagged[String(v.verse)] ?? []));
                 return (
-                  <span key={v.verse} id={`v${v.verse}`} className={`br-verse scroll-mt-28 ${isSel ? "is-selected" : ""}`} style={rec?.highlight ? { backgroundColor: washFor(rec.highlight) } : undefined}>
+                  <span key={v.verse} id={`v${v.verse}`} data-verse={v.verse} className={`br-verse scroll-mt-28 ${isSel ? "is-selected" : ""}`} style={rec?.highlight ? { backgroundColor: washFor(rec.highlight) } : undefined}>
                     {vnum(v.verse, isSel, label)}
                     {segments.map((seg, i) => seg.strongs
-                      ? <button key={i} type="button" onClick={() => strongs!.onWord(v.verse, seg.strongs!)} aria-label={`${seg.text}, Strong's ${seg.strongs}`}
-                          className={`br-sword ${strongs!.active === seg.strongs ? "is-active" : ""}`}>{seg.text}</button>
+                      ? <Tap key={i} onActivate={() => strongs!.onWord(v.verse, seg.strongs!)} aria-label={`${seg.text}, Strong's ${seg.strongs}`}
+                          className={`br-sword ${strongs!.active === seg.strongs ? "is-active" : ""}`}>{seg.text}</Tap>
                       : <span key={i}>{seg.text}</span>)}
                     {rec?.bookmark && <BookmarkCheck size={13} className="inline ml-1 -mt-0.5 text-[var(--color-action-warm)]" aria-hidden="true" />}
                     {rec?.note && <StickyNote size={13} className="inline ml-1 -mt-0.5 text-[var(--color-hero)]" aria-hidden="true" />}
@@ -113,12 +173,12 @@ export function PassageView({ loc, navigationId, passage, loading, error, onRetr
               if (marks) {
                 const segments = segmentByMarks(v.text, marks[v.verse] ?? []);
                 return (
-                  <span key={v.verse} id={`v${v.verse}`} className={`br-verse br-verse-atomic scroll-mt-28 ${isSel ? "is-selected" : ""}`} style={rec?.highlight ? { backgroundColor: washFor(rec.highlight) } : undefined}>
+                  <span key={v.verse} id={`v${v.verse}`} data-verse={v.verse} className={`br-verse br-verse-atomic scroll-mt-28 ${isSel ? "is-selected" : ""}`} style={rec?.highlight ? { backgroundColor: washFor(rec.highlight) } : undefined}>
                     {vnum(v.verse, isSel, label)}
                     {segments.map((seg, i) => seg.slug
-                      ? <button key={i} type="button" onClick={() => dictionary.onEntry(seg.slug!)} aria-label={`${seg.text}: dictionary entry “${seg.title}”`}
+                      ? <Tap key={i} onActivate={() => dictionary.onEntry(seg.slug!)} aria-label={`${seg.text}: dictionary entry “${seg.title}”`}
                           aria-current={dictionary.active === seg.slug ? "true" : undefined}
-                          className={`br-dword ${dictionary.active === seg.slug ? "is-active" : ""}`}>{seg.text}</button>
+                          className={`br-dword ${dictionary.active === seg.slug ? "is-active" : ""}`}>{seg.text}</Tap>
                       : <span key={i}>{seg.text}</span>)}
                     {rec?.bookmark && <BookmarkCheck size={13} className="inline ml-1 -mt-0.5 text-[var(--color-action-warm)]" aria-hidden="true" />}
                     {rec?.note && <StickyNote size={13} className="inline ml-1 -mt-0.5 text-[var(--color-hero)]" aria-hidden="true" />}
@@ -127,15 +187,15 @@ export function PassageView({ loc, navigationId, passage, loading, error, onRetr
                 );
               }
               return (
-                <span key={v.verse} id={`v${v.verse}`} className="scroll-mt-28">
-                  <button type="button" onClick={() => onSelect(v.verse)} aria-pressed={isSel}
+                <span key={v.verse} id={`v${v.verse}`} data-verse={v.verse} className="scroll-mt-28">
+                  <Tap onActivate={() => onSelect(v.verse)} aria-pressed={isSel}
                     aria-label={label}
-                    className={`br-verse ${isSel ? "is-selected" : ""}`} style={rec?.highlight ? { backgroundColor: washFor(rec.highlight) } : undefined}>
-                    <sup className="br-vnum">{v.verse}</sup>
+                    className={`br-verse br-verse-atomic ${isSel ? "is-selected" : ""}`} style={rec?.highlight ? { backgroundColor: washFor(rec.highlight) } : undefined}>
+                    <sup className="br-vnum select-none">{v.verse}</sup>
                     {v.text}
                     {rec?.bookmark && <BookmarkCheck size={13} className="inline ml-1 -mt-0.5 text-[var(--color-action-warm)]" aria-hidden="true" />}
                     {rec?.note && <StickyNote size={13} className="inline ml-1 -mt-0.5 text-[var(--color-hero)]" aria-hidden="true" />}
-                  </button>{" "}
+                  </Tap>{" "}
                 </span>
               );
             })}
@@ -146,6 +206,15 @@ export function PassageView({ loc, navigationId, passage, loading, error, onRetr
             </div>
           )}
         </>
+      )}
+      {dragCopy && (
+        <div className="br-dragcopy" style={{ top: dragCopy.top, left: dragCopy.left }}>
+          <button type="button" onMouseDown={e => e.preventDefault()} onClick={copyDragged} className="br-dragcopy-btn" data-testid="button-copy-highlight">
+            {dragCopied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+            {dragCopied ? "Copied" : `Copy ${dragCopy.label}`}
+          </button>
+          <span role="status" className={copyError ? "br-dragcopy-err" : "sr-only"}>{copyError || (dragCopied ? `Copied ${dragCopy.label}` : "")}</span>
+        </div>
       )}
     </article>
   );

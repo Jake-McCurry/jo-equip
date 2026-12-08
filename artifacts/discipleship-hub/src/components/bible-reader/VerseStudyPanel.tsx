@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Bookmark, BookmarkCheck, Check, Share2, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, Check, Copy, Share2, X } from "lucide-react";
 import { HIGHLIGHTS, refLabel, shareUrl, translationLabel, type Location } from "./reader-utils";
 import type { Highlight, VerseRecord } from "./study-storage";
+import { copyToClipboard, verseCopyText } from "./verse-copy";
 
 type Props = {
   loc: Location;
@@ -18,17 +19,25 @@ export function VerseStudyPanel({ loc, verse, text, record, onChange, onClose, c
   const [status, setStatus] = useState("");
   useEffect(() => { setNote(record?.note ?? ""); setStatus(""); }, [loc.book, loc.chapter, loc.translation, verse, record?.note]);
 
-  const flash = (m: string) => { setStatus(m); window.setTimeout(() => setStatus(s => (s === m ? "" : s)), 2200); };
+  const flash = (m: string, ms = 2200) => { setStatus(m); window.setTimeout(() => setStatus(s => (s === m ? "" : s)), ms); };
   const share = async () => {
     const url = shareUrl({ ...loc, verse });
     const title = `${refLabel(loc.book, loc.chapter, verse)} (${translationLabel(loc.translation)})`;
     try {
       if (navigator.share) { await navigator.share({ title, text: `"${text}" ${title}`, url }); return; }
-      await navigator.clipboard.writeText(url); flash("Link copied");
+      if (await copyToClipboard(url)) flash("Link copied"); else flash("Could not share. Copy the address bar instead.", 7000);
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return;
       flash("Could not share. Copy the address bar instead.");
     }
+  };
+  const [copied, setCopied] = useState(false);
+  useEffect(() => setCopied(false), [loc.book, loc.chapter, loc.translation, verse]);
+  const copy = async () => {
+    const ok = await copyToClipboard(verseCopyText(loc.book, loc.chapter, translationLabel(loc.translation), [{ verse, text }]));
+    if (!ok) { flash("Your browser blocked copying. Select the verse text and press Ctrl+C (⌘C on Mac).", 7000); return; }
+    setCopied(true); flash("Verse copied");
+    window.setTimeout(() => setCopied(false), 2000);
   };
   const bookmarked = !!record?.bookmark;
 
@@ -63,6 +72,9 @@ export function VerseStudyPanel({ loc, verse, text, record, onChange, onClose, c
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
         <button type="button" onClick={() => onChange({ bookmark: !bookmarked })} aria-pressed={bookmarked} className={`br-link inline-flex items-center gap-1.5 ${bookmarked ? "!text-[var(--color-action-warm)]" : ""}`}>
           {bookmarked ? <BookmarkCheck size={17} /> : <Bookmark size={17} />} {bookmarked ? "Bookmarked" : "Bookmark"}
+        </button>
+        <button type="button" onClick={copy} className="br-link inline-flex items-center gap-1.5 whitespace-nowrap" data-testid="button-copy-verse">
+          {copied ? <Check size={17} /> : <Copy size={17} />} {copied ? "Copied" : "Copy"}
         </button>
         <button type="button" onClick={share} className="br-link inline-flex items-center gap-1.5"><Share2 size={17} /> Share</button>
       </div>

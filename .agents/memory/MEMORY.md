@@ -58,7 +58,7 @@
 - [Carousel navigation scope](carousel-navigation-scope.md) — Sitewide hamburger; white carousels on Home and three categories, plus the approved Home-carousel exception for ENG-2 only.
 - [Deferred online books](interactive-book-pilot.md) — User requested reversal and deferred online books; do not restart without approval. Retain the earlier concept for future use.
 - [Book conversion fidelity](book-conversion-fidelity.md) — Text coverage misses drawn blanks, diagram meaning, and table relationships; verify representative source layouts visually.
-- [Promises reader source](promises-reader-source.md) — Prepared corpus is separate from the existing eight-article collection; preserve printed wording and source-reference notes.
+- [Promises reader source](promises-reader-source.md) — Prepared corpus + BSB additions; passages sorted in Bible order per topic; skip same-reference duplicates.
 - [Deployment test fixtures](deployment-test-fixtures.md) — Local uploads can mask missing inputs in Cloudflare builds; keep validation fixtures with the repository.
 - [Strong's word-study data](strongs-word-study-data.md) — Match KJV tags to displayed text at runtime; STEP uses NRSV numbering with [KJV] brackets; skip X/empty-Qere rows.
 - [Public-domain commentary sources](public-domain-commentary-sources.md) — Use CrossWire SWORD modules, not helloao copies (missing chapters); Barnes NT-only; skip borrowed SWORD intro records.

@@ -31,7 +31,7 @@
 .mx-input:focus-within, .mx-field select:focus-visible { outline: 2px solid var(--color-hero, #006bb3); outline-offset: 1px; }
 .mx-count { margin: 1rem 0 .5rem; font-weight: 700; color: var(--color-text-muted, #2e5a7a); }
 .mx-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-.mx-mapcol { position: sticky; top: 100px; }
+.mx-mapcol { position: sticky; top: 149px; }
 .mx-card { position: relative; margin-top: .75rem; padding: .8rem 2.5rem .8rem 1rem; border: 1px solid var(--color-border-soft, #ccebff); border-left: 4px solid var(--color-action-warm, #c45100); background: var(--color-surface, #fffdfb); }
 .mx-card-title { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--color-hero, #006bb3); }
 .mx-card-meta { margin: .25rem 0 .5rem; font-size: .9rem; color: var(--color-text-muted, #2e5a7a); }

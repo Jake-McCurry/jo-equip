@@ -18,7 +18,7 @@ const { targetHref = "#leader-kit-signup", targetSelector = "#leader-kit-signup"
   if (formSection && returnLink) {
     let scheduled = false;
     const updateVisibility = () => {
-      const headerBottom = document.querySelector(".equip-header")?.getBoundingClientRect().bottom ?? 0;
+      const headerBottom = document.querySelector(".equip-navigation")?.getBoundingClientRect().bottom ?? 0;
       returnLink.hidden = formSection.getBoundingClientRect().bottom > Math.max(0, headerBottom);
       scheduled = false;
     };

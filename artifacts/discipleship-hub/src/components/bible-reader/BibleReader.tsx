@@ -308,7 +308,7 @@ export default function BibleReader({ baseUrl }: { baseUrl: string }) {
           </div>
         )}
         <div className="flex min-w-0 flex-col gap-4 xl:col-start-1 xl:row-start-2">
-          <a href={`${baseUrl.replace(/\/$/, "")}/bible/resources`} className="-mb-3 inline-flex min-h-11 items-center justify-center gap-1 self-center text-xl font-bold text-[var(--color-action-warm)] hover:underline">
+          <a href={`${baseUrl.replace(/\/$/, "")}/bible/resources`} className="-mb-3 inline-flex min-h-11 items-center justify-start gap-1 self-start text-xl font-bold text-[var(--color-action-warm)] hover:underline">
             See Bible Resources
             <span className="inline-flex -space-x-3" aria-hidden="true">
               <ChevronRight size={24} strokeWidth={3} />
@@ -327,7 +327,7 @@ export default function BibleReader({ baseUrl }: { baseUrl: string }) {
         </div>
         {desktop ? (
           <aside aria-label="Study" className="xl:col-start-2 xl:row-start-2">
-            <div className="br-card br-pane sticky top-[100px] flex flex-col">
+            <div className="br-card br-pane sticky top-[149px] flex flex-col">
               <StudyPane idPrefix="d" tab={tab} onTab={chooseTab} tabs={[
                 { id: "words", label: "Word study", content: wordStudy(false) },
                 { id: "notes", label: "My notes", content: notes },

@@ -3,8 +3,10 @@ import { Image } from "astro:assets";
 import logoSrc from "@/assets/jol-logo-white.png";
 import { Search as SearchIcon } from "lucide-react";
 import HeaderReadingTools from "./HeaderReadingTools.astro";
-interface Props { navColor?: string; tagline?: string; sticky?: boolean; }
-const { navColor = "#0095ff", tagline, sticky = true } = Astro.props;
+import TopicCarousel from "./TopicCarousel.astro";
+import { getTopicCarousel } from "@/data/topicCarousels";
+interface Props { navColor?: string; tagline?: string; }
+const { navColor = "#0095ff", tagline } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
 const join = (p: string) =>
   (baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl) + p;
@@ -28,6 +30,7 @@ const stripBase = (p: string) => {
   return p;
 };
 const currentPath = stripBase(rawPath);
+const carousel = getTopicCarousel(currentPath);
 
 function isActive(linkPath: string) {
   return linkPath === "/" ? currentPath === "/" : currentPath.startsWith(linkPath);
@@ -38,7 +41,8 @@ const navLinksWithActive = navLinks.map(l => ({ ...l, active: isActive(l.path) }
 // The hamburger menu (all breakpoints) lists the primary links and adds
 // Contact at the bottom. /welcome is kept as a page but not linked (Aug 2026).
 ---
-    <header class:list={["equip-header z-50 w-full", sticky ? "sticky top-0" : "relative"]} style={`background-color:${navColor};border-bottom:1px solid rgba(255,255,255,0.08);`}>
+  <div class="equip-navigation sticky top-0 z-50 w-full">
+    <header class="equip-header z-50 w-full relative" style={`background-color:${navColor};border-bottom:1px solid rgba(255,255,255,0.08);`}>
       <div class="container mx-auto px-4 md:px-6 flex items-center justify-between gap-2 py-4 md:py-5 relative">
 
         <a href={join("/")} class="flex items-center gap-2 sm:gap-3 md:gap-5 hover:opacity-90 transition-opacity min-w-0">
@@ -106,7 +110,11 @@ const navLinksWithActive = navLinks.map(l => ({ ...l, active: isActive(l.path) }
         </a>
       </nav>
     </header>
+    {carousel && <TopicCarousel {...carousel} />}
+  </div>
     <style>
+      /* Existing anchor margins clear the blue header; also clear the topic row. */
+      :global(html:has([data-topic-carousel])) { scroll-padding-top: calc(3rem + 1px); }
       /* White/Blue500 meets the kit's large-bold text threshold at 19px/700.
          Focus must contrast with the blue surface, not disappear into it. */
       .equip-header :is(a, button):focus-visible { outline-color: #fff; }

@@ -3,8 +3,6 @@ import "@/styles/global.css";
 import { Image } from "astro:assets";
 import logoSrc from "@/assets/jol-logo-white.png";
 import EquipHeader from "@/components/EquipHeader.astro";
-import TopicCarousel from "@/components/TopicCarousel.astro";
-import { getTopicCarousel } from "@/data/topicCarousels";
 import OpenAIAdsPixel from "@/components/OpenAIAdsPixel.astro";
 import ExternalLinkPolicy from "@/components/ExternalLinkPolicy.astro";
 import RobotsMeta from "@/components/RobotsMeta.astro";
@@ -47,7 +45,6 @@ const stripBase = (p: string) => {
 };
 const currentPath = stripBase(rawPath);
 
-const topicCarousel = getTopicCarousel(currentPath);
 
 const year = new Date().getFullYear();
 
@@ -151,11 +148,7 @@ const pageHead = await Astro.slots.render("head");
       <noscript set:html={`<iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`} />
     )}
 
-    {/* Keep both navigation rows together without hardcoded header heights. */}
-    <div class="sticky top-0 z-50 w-full">
-      <EquipHeader navColor={navColor} tagline={navTagline} sticky={false} />
-      {topicCarousel && <TopicCarousel label={topicCarousel.label} links={topicCarousel.links} />}
-    </div>
+    <EquipHeader navColor={navColor} tagline={navTagline} />
 
     <main id="main-content" class="flex-grow">
       <slot />

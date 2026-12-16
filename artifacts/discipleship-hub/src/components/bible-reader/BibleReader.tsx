@@ -300,7 +300,7 @@ export default function BibleReader({ baseUrl }: { baseUrl: string }) {
   const sheetLabel = sheetTab === "commentary" ? "Commentary" : sheetTab === "xrefs" ? "Cross references" : sheetTab === "places" ? "Places" : sheetTab === "sermons" ? "Sermons" : sheetTab === "dictionary" ? "Dictionary" : panelProps ? "Selected verse" : "Word study";
 
   return (
-    <div className="br-root" id="br-top">
+    <div className="br-root scroll-mt-20" id="br-top">
       <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-4 px-3 py-4 md:px-6 md:py-6 xl:grid-cols-[minmax(0,1fr)_minmax(400px,480px)] xl:gap-6">
         {storageError && (
           <div role="alert" className="xl:col-span-2 flex items-start gap-2 rounded border border-[var(--warm-300)] bg-[var(--warm-50)] p-3 text-sm font-semibold">
@@ -308,8 +308,13 @@ export default function BibleReader({ baseUrl }: { baseUrl: string }) {
           </div>
         )}
         <div className="flex min-w-0 flex-col gap-4 xl:col-start-1 xl:row-start-2">
-          <a href={`${baseUrl.replace(/\/$/, "")}/bible/resources`} className="-mb-3 inline-flex min-h-7 items-center justify-center gap-1 self-center text-sm font-semibold text-[var(--color-hero)] hover:underline">
-            See Bible Resources <ChevronRight size={16} aria-hidden="true" />
+          <a href={`${baseUrl.replace(/\/$/, "")}/bible/resources`} className="-mb-3 inline-flex min-h-11 items-center justify-center gap-1 self-center text-xl font-bold text-[var(--color-action-warm)] hover:underline">
+            See Bible Resources
+            <span className="inline-flex -space-x-3" aria-hidden="true">
+              <ChevronRight size={24} strokeWidth={3} />
+              <ChevronRight size={24} strokeWidth={3} />
+              <ChevronRight size={24} strokeWidth={3} />
+            </span>
           </a>
           <ReaderNav loc={loc} onGo={go} />
           {verseNotice && <p role="status" className="rounded border border-[var(--color-border-control)] bg-[var(--color-surface-soft)] p-3 text-sm font-semibold">{verseNotice}</p>}

@@ -1,4 +1,5 @@
 ---
+import GoogleTagManager from "@/components/GoogleTagManager.astro";
 import "@/styles/global.css";
 import "@/styles/knowing-god-theme.css";
 import EquipHeader from "@/components/EquipHeader.astro";
@@ -22,6 +23,7 @@ const canonicalUrl = `https://equip.jesusonline.com${Astro.url.pathname}`;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <GoogleTagManager placement="head" />
     <OpenAIAdsPixel />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
@@ -39,6 +41,7 @@ const canonicalUrl = `https://equip.jesusonline.com${Astro.url.pathname}`;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="kg-intro-body flex flex-col min-h-screen">
+    <GoogleTagManager placement="body" />
     <div class="kg-equip-navigation">
       <EquipHeader />
     </div>

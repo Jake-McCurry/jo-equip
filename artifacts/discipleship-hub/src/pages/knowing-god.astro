@@ -1,4 +1,5 @@
 ---
+import GoogleTagManager from "@/components/GoogleTagManager.astro";
 import "@/styles/global.css";
 import "@/styles/knowing-god-theme.css";
 import { ConcordancePrototype } from "@/components/knowing-god/ConcordancePrototype";
@@ -20,6 +21,7 @@ const canonicalUrl = "https://equip.jesusonline.com/knowing-god";
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <GoogleTagManager placement="head" />
     <OpenAIAdsPixel />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
@@ -40,6 +42,7 @@ const canonicalUrl = "https://equip.jesusonline.com/knowing-god";
     <meta name="twitter:image" content="https://equip.jesusonline.com/opengraph.jpg" />
   </head>
   <body>
+    <GoogleTagManager placement="body" />
     <div class="kg-equip-navigation">
       <EquipHeader />
     </div>

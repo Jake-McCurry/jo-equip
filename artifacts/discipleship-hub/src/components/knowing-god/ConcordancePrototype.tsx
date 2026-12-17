@@ -172,6 +172,23 @@ export function ConcordancePrototype() {
   const topicCount = index?.topics.filter(topic => topic.recordType === "topic").length ?? 649;
   const selectedIndex = index?.topics.find(topic => topic.id === selectedId);
   const selected = selectedIndex ? payloads[selectedIndex.letter]?.find(topic => topic.id === selectedId) : undefined;
+  // Hash-based topics share a document. Do not duplicate GA4's page_view.
+  const viewedTopic = view === "topic" ? selected : undefined;
+  const lastTrackedTopic = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!import.meta.env.PROD) return;
+    if (!viewedTopic) { lastTrackedTopic.current = undefined; return; }
+    if (lastTrackedTopic.current === viewedTopic.id) return;
+    const layer = (window as Window & { dataLayer?: unknown[] }).dataLayer;
+    if (!layer) return;
+    // Google's gtag command queue uses the arguments object, not an array.
+    function gtag(..._args: unknown[]) { layer?.push(arguments); }
+    gtag("event", "knowing_god_topic_view", {
+      topic_id: viewedTopic.id,
+      topic_title: viewedTopic.title,
+    });
+    lastTrackedTopic.current = viewedTopic.id;
+  }, [viewedTopic]);
   const scopedTopics = useMemo(
     () => index?.topics.filter(item => topicScope === "all" || isDevotionalTopic(item)) || [],
     [index, topicScope],

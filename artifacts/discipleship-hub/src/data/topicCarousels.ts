@@ -18,16 +18,17 @@ const sub = (channel: ChannelId, s: string, article?: string): Target => ({ chan
 const homeCarousel = {
   label: "Popular topics",
   items: [
-    t("Discipleship", { page: "/discipleship" }),
-    t("Evangelism", { page: "/evangelism-tools" }),
+    t("Discipleship", { page: "/resources/discipleship" }),
+    t("Evangelism", { page: "/resources/evangelism" }),
     t("Bible", { page: "/bible" }),
     t("Knowing God", { page: "/knowing-god" }),
-    t("Holy Spirit", sub("growth", "ministry-holy-spirit")),
-    t("Identity in Christ", sub("growth", "identity-in-christ")),
-    t("Sermon Tools", { page: "/sermon-helps" }),
+    t("Holy Spirit", { page: "/resources/holy-spirit" }),
+    t("Identity in Christ", { page: "/resources/identity-in-christ" }),
+    t("Sermon Tools", { page: "/resources/sermon-tools" }),
     t("Prayer", sub("growth", "prayer")),
     t("Attributes of God", sub("growth", "attributes-of-god")),
-    t("Hope in Crisis", sub("growth", "hope-times-crisis")),
+    t("Hope in Crisis", { page: "/resources/hope-in-times-of-crisis" }),
+    t("Relationships", { page: "/resources/building-healthy-relationships" }),
   ],
 };
 

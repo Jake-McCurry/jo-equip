@@ -15,6 +15,7 @@
  * sitemap inventory after each build and fails the build on drift.
  */
 import Layout from "@/layouts/Layout.astro";
+import carouselResources from "@/data/carouselResources.json";
 import { canonicalArticlePath } from "@/data/articleCanonicalPaths.mjs";
 import { channels, subTopics } from "@/data/channels";
 import { books } from "@/data/books";
@@ -72,6 +73,9 @@ const mainPages = [
   { href: join("/"), label: "Home" },
   { href: join("/categories"), label: "All Categories" },
   { href: join("/bible/resources"), label: "Bible Resources" },
+  ...Object.entries(carouselResources).map(([topic, page]) => ({
+    href: join(`/resources/${topic}`), label: page.title,
+  })),
   ...topLevel.filter(p => !AUDIENCE_SLUGS.includes(p.slug)).map(p => ({ href: join(`/${p.slug}`), label: p.label })),
 ];
 const audiencePages = AUDIENCE_SLUGS

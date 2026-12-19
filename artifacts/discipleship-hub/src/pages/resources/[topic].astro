@@ -1,0 +1,86 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import resources from '@/data/carouselResources.json';
+import { ChevronRight, Share2 } from 'lucide-react';
+
+export function getStaticPaths() {
+  return Object.entries(resources).map(([topic, page]) => ({ params: { topic }, props: { page } }));
+}
+const { page } = Astro.props;
+const newWindow = Astro.params.topic === 'discipleship';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (url: string) => url.startsWith('/') ? base + url : url;
+const description = `${page.subtitle}. ${page.intro[0]}`;
+---
+<Layout title={`${page.title} | JesusOnline Equip`} description={description}>
+  <article class="resource-guide">
+    <div class="flex items-center justify-between text-sm font-semibold">
+      <a class="inline-flex items-center gap-2 hover:underline" href={`${base}/`}>
+        <span class="arrows rotate-180" aria-hidden="true">{[1,2,3].map(() => <ChevronRight size={20} />)}</span>Back to Home
+      </a>
+      <div class="flex items-center gap-2">
+        <span role="status" id="share-status"></span>
+        <button id="share-guide" class="p-3 cursor-pointer" aria-label="Share this page" title="Share this page"><Share2 size={18} /></button>
+      </div>
+    </div>
+    <h1>{page.title}</h1>
+    <p class="subtitle">{page.subtitle}</p>
+    {page.intro.map(text => text.startsWith('“') ? <blockquote>{text}</blockquote> : <p>{text}</p>)}
+    {page.sections.map(section => (
+      <section>
+        {section.title && <h2>{section.title}</h2>}
+        {section.cards.map(card => {
+          const Heading = section.title ? 'h3' : 'h2';
+          return (
+            <div class="resource-card">
+              <Heading>
+                <a href={href(card.href)} target={newWindow ? '_blank' : undefined} rel={newWindow ? 'noopener noreferrer' : undefined}>
+                  {card.title}<span class="arrows" aria-hidden="true">{[1,2,3].map(() => <ChevronRight size={20} />)}</span>
+                  {newWindow && <span class="sr-only"> (opens in a new tab)</span>}
+                </a>
+              </Heading>
+              {card.paragraphs.map(text => {
+                const lead = text.match(/^(Identity|Spirit|God) Focus:/)?.[0];
+                return <p>{lead && <strong>{lead}</strong>}{text.slice(lead?.length ?? 0)}</p>;
+              })}
+              {card.cta && <span class="cta">{card.cta}</span>}
+            </div>
+          );
+        })}
+      </section>
+    ))}
+    {page.closing.length > 0 && <section>
+      <h2>{page.closing[0]}</h2><p>{page.closing[1]}</p><blockquote>{page.closing[2]}</blockquote>
+    </section>}
+    <p class="credit">{page.footer}</p>
+  </article>
+</Layout>
+<script>
+  document.getElementById('share-guide')?.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      if (navigator.share) return await navigator.share({ title: document.title, url });
+      await navigator.clipboard.writeText(url);
+      document.getElementById('share-status')!.textContent = 'Link copied';
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) window.prompt('Copy this link:', url);
+    }
+  });
+</script>
+<style>
+  .resource-guide {max-width:55rem; margin:auto; padding:clamp(1rem,3vw,2.5rem) 1.5rem 4rem; color:var(--color-structure); font-size:1.125rem; line-height:1.65}
+  h1 {font-size:clamp(2.25rem,5vw,3.75rem); line-height:1.1; letter-spacing:-.035em; margin:2rem 0 1.25rem}
+  .subtitle, h2, h3 {font-size:clamp(1.4rem,3vw,1.75rem); font-weight:600; line-height:1.25; letter-spacing:-.025em}
+  p, blockquote {margin-top:1rem}
+  blockquote {border-left:3px solid var(--color-action-warm); padding-left:1.2rem; font-style:italic}
+  section {margin-top:2.5rem}
+  section > h2 {font-weight:700; font-size:clamp(1.65rem,3vw,2rem)}
+  .resource-card {position:relative; margin-top:1.25rem; border:1px solid #ffe5d1; border-radius:1rem; background:#fff9f5; box-shadow:0 2px 3px #003a6614; padding:clamp(1.25rem,4vw,2rem)}
+  .resource-card a::after {content:'';position:absolute;inset:0;border-radius:1rem}
+  .resource-card a:focus-visible::after {outline:3px solid var(--color-focus)}
+  .resource-card:hover {border-color:var(--color-action-warm)}
+  .arrows {display:inline-flex;vertical-align:middle;margin-left:.3rem;color:var(--color-action-warm)}
+  .arrows :global(svg+svg) {margin-left:-.7rem}
+  .cta {display:block;margin-top:.75rem;font-weight:600;color:var(--color-action-warm)}
+  .credit {margin-top:2.5rem;font-size:1rem;color:var(--color-text-muted)}
+</style>

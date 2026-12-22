@@ -1,4 +1,5 @@
 ---
+import { bookCategories } from "@/data/bookCategories";
 import Layout from "@/layouts/Layout.astro";
 import { Picture } from "astro:assets";
 import { ArrowRight } from "lucide-react";
@@ -41,13 +42,10 @@ const playlistGroups = [
   { name: "Attitudes and Behavior", count: "18 videos", tag: "A pattern to change" },
 ];
 
-const bookGroups = [
-  { name: "Identity-Centered Heart Transformation", count: "5 books" },
-  { name: "Evidence-Based Evangelism", count: "4 books" },
-  { name: "Devotional Studies", count: "5 books" },
-  { name: "Attitudes and Behavior", count: "5 books" },
-  { name: "Marriage", count: "2 books" },
-];
+const bookGroups = bookCategories.map(({ title, books }) => ({
+  name: title, count: `${books.length} books`,
+}));
+const bookCount = bookCategories.reduce((total, group) => total + group.books.length, 0);
 
 const featured = [
   { title: "Knowing God / Topical Concordance", text: "Topical Bible verses on the nature and character of the Almighty.", href: join("/knowing-god") },
@@ -154,7 +152,7 @@ const linkCls = "inline-flex items-center gap-1 font-semibold hover:underline";
 
   <section class="py-10 md:py-14" style="background-color:var(--color-surface-soft);" aria-labelledby="books">
     <div class="container mx-auto px-4 max-w-3xl">
-      <h2 id="books" class={`${h2} mb-2`} style="color:var(--color-structure);">21 Books for Free Download</h2>
+      <h2 id="books" class={`${h2} mb-2`} style="color:var(--color-structure);">{bookCount} Books for Free Download</h2>
       <p class="text-center mb-6"><a href={join("/books")} class={linkCls} style="color:var(--color-action-warm);">Books<ArrowRight className="w-4 h-4" aria-hidden="true" /></a></p>
       <ul class="flex flex-col gap-3">
         {bookGroups.map(b => (

@@ -15,7 +15,6 @@ export const bookCategories: BookCategory[] = [
       "your-new-identity-in-christ",
       "beholding-the-majesty-of-god",
       "walking-in-the-spirit",
-      "imparted-glory",
     ].map(id => {
       const b = books.find(b => b.id === id);
       if (!b) throw new Error(`Missing book ID: ${id}`);
@@ -43,8 +42,6 @@ export const bookCategories: BookCategory[] = [
       "knowing-god",
       "hearing-the-voice-of-god",
       "the-abiding-room",
-      "40-days-of-gods-love",
-      "timeless-love-transforming-love",
     ].map(id => {
       const b = books.find(b => b.id === id);
       if (!b) throw new Error(`Missing book ID: ${id}`);
@@ -59,6 +56,21 @@ export const bookCategories: BookCategory[] = [
       "from-coping-to-cure",
       "i-want-happiness-now",
       "struggle-for-inner-peace",
+    ].map(id => {
+      const b = books.find(b => b.id === id);
+      if (!b) throw new Error(`Missing book ID: ${id}`);
+      return b;
+    }),
+  },
+  {
+    title: "Forever Loved",
+    books: [
+      "imparted-glory",
+      "40-days-of-gods-love",
+      "timeless-love-transforming-love",
+      "the-fathers-love",
+      "jesus-life-of-love",
+      "the-power-of-love",
     ].map(id => {
       const b = books.find(b => b.id === id);
       if (!b) throw new Error(`Missing book ID: ${id}`);

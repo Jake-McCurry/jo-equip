@@ -73,3 +73,4 @@
 - [Cloudflare asset file limit](cloudflare-asset-file-limit.md) — CF caps static files per version (Free 20k, Paid 100k); builds pass then upload fails; user chose Paid.
 - [Growth docx series import](growth-docx-series-import.md) — config-driven Word importer; verify word-for-word; Prayer picture-tables transcribed; old Adventure URLs 301.
 - [JesusOnline site names](jesusonline-sites.md) — JOLF means Follow, distinct from JOLE (Equip).
+- [SEO brief color convention](seo-brief-color-convention.md) — Yellow is final, uncolored is included, green only where nothing replaces it; keep theological wording as written.

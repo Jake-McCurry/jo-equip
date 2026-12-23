@@ -34,6 +34,8 @@ export interface SiteArticle {
   contentDate?: string;
   /** Main overview article that owns this supporting detail article. */
   parentArticleId?: string;
+  /** Shows a table of contents listing the h2 headings from this one onward. */
+  contentsFrom?: string;
   blocks: ArticleBlock[];
 }
 

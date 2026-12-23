@@ -205,6 +205,9 @@ const toolsContents = isBibleStudyTools ? [
   { id: "bible-tools-benefits", label: "Why Consider Free Online Bible Study Tools from JO EQUIP?" },
   { id: "bible-tools-faqs", label: "FAQs" },
 ] : [];
+const articleHeadingId = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const siteHeadings = site?.contentsFrom ? article.blocks.flatMap(b => b.type === "h2" ? [b.text] : []) : [];
+const siteContents = siteHeadings.slice(siteHeadings.indexOf(site?.contentsFrom ?? "")).map(label => ({ id: articleHeadingId(label), label }));
 const firstToolsHeading = article.blocks.findIndex(block => block.type === "h2");
 /* Spreadsheet metadata is scoped to this exact URL. Existing per-item
    overrides remain the fallback for routes intentionally absent from it. */
@@ -326,7 +329,8 @@ const heroTitle = splitTitle(article.title);
             return (
               <Fragment>
                 {isBibleStudyTools && index === firstToolsHeading && <BibleStudyToolsContents items={toolsContents} />}
-                <h2 id={isBibleStudyTools ? toolsHeadingId(b.text) : isEvangelismIntro ? evangelismHeadingId(b.text) : undefined} class={isBibleStudyTools || isEvangelismIntro ? "scroll-mt-28" : undefined}>{b.text}</h2>
+                {siteContents.length > 0 && index === firstToolsHeading && <BibleStudyToolsContents items={siteContents} />}
+                <h2 id={isBibleStudyTools ? toolsHeadingId(b.text) : isEvangelismIntro ? evangelismHeadingId(b.text) : siteContents.length > 0 ? articleHeadingId(b.text) : undefined} class={isBibleStudyTools || isEvangelismIntro || siteContents.length > 0 ? "scroll-mt-28" : undefined}>{b.text}</h2>
               </Fragment>
             );
           case "h3":

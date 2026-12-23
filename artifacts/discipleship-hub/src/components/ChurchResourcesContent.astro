@@ -1,0 +1,63 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const join = (path: string) => `${base}${path}`;
+---
+<div class="church-resources-content">
+  <section id="what-are-church-resources">
+    <div>
+      <h2>What Are Church Resources?</h2>
+      <p>Church resources are Bible-based materials that help believers teach Scripture, make disciples, and serve their churches. JO EQUIP offers free articles, videos, books, and practical tools for ministry.</p>
+      <p>Whether you are preparing a message, leading a group, or sharing your faith, begin with the task in front of you. These collections connect biblical teaching with everyday ministry and help you guide others toward a closer walk with Jesus.</p>
+    </div>
+  </section>
+  <section id="find-a-starting-point-for-your-ministry">
+    <div>
+      <h2>Find a Starting Point for Your Ministry</h2>
+      <p>Choose a collection that fits the people you serve and the work you are preparing to do. Here are several places to begin.</p>
+      <h3>Prepare a Sermon</h3>
+      <p>Start with <a href={join("/categories/church/sermon-toolbox")}>Sermon Toolbox</a> for Bible study tools, topical Scripture references, and guidance on communicating a message. Use it to study a passage carefully, organize your thoughts, and prepare teaching that helps people understand God’s Word and respond to it. <a href={join("/categories/church/bible-mastery")}>Bible Mastery</a> offers another place to deepen your understanding of Scripture.</p>
+      <h3>Share a Short Discipleship Moment</h3>
+      <p>When you have a few minutes to introduce a discipleship theme, use <a href={join("/leader-kits")}>This Sunday Leader Kit</a>. Its five-minute Discipleship Moments give you a clear starting point for helping people take a step in following Jesus. Use the accompanying assignment to carry the message into the week.</p>
+      <h3>Help People Grow as Disciples</h3>
+      <p><a href={join("/categories/church/total-life-discipleship-principles")}>Total Life Discipleship</a> helps leaders think beyond passing on information. Its collections address identity-centered heart transformation, core principles, and a Kingdom perspective. Begin with the core principles to consider how your teaching and relationships can help people grow in Christ and become disciples who help others follow Him.</p>
+      <h3>Share the Gospel</h3>
+      <p><a href={join("/categories/church/share-jesus")}>Share Jesus</a> brings together teaching on understanding evangelism, sharing your faith, and helping new believers take their next steps. Use it to prepare for conversations about Jesus and to think through how your church will welcome and support people who respond to the Gospel.</p>
+      <h3>Build a Healthy, Growing Church</h3>
+      <p><a href={join("/categories/church/become-growing-church")}>Become a Growing Church</a> focuses on a Kingdom-centered vision for church life. Topics include discipleship, Spirit dependence, relationships, worship, and outreach. Begin by considering where your congregation needs to grow in maturity and service, then choose a topic for your leadership team to study and discuss.</p>
+    </div>
+  </section>
+  <section id="resources-for-different-ministry-settings">
+    <div>
+      <h2>Resources for Different Ministry Settings</h2>
+      <p>Find selected articles, books, and video playlists on the pages for <a href={join("/pastors")}>pastors</a>, <a href={join("/home-church-leaders")}>home church leaders</a>, <a href={join("/chaplains")}>chaplains</a>, and <a href={join("/missionaries")}>missionaries</a>. These pages offer starting points for different ministry settings. Choose the materials that fit the people you serve and use them alongside your own study, prayer, and ministry preparation.</p>
+      <p>For personal study or supporting a new believer, visit <a href={join("/categories/growth")}>Growth Resources</a> for topics such as prayer, identity in Christ, and walking in the Spirit.</p>
+    </div>
+  </section>
+  <section id="frequently-asked-questions">
+    <div>
+      <h2>Frequently Asked Questions</h2>
+      <h3>Are JO EQUIP resources free?</h3>
+      <p>Yes. JO EQUIP is a free digital ministry library. You can read articles, watch videos, and download the books and leader kits offered on the site. Follow the links within each collection to find the materials you need.</p>
+      <h3>What is This Sunday Leader Kit?</h3>
+      <p>This Sunday Leader Kit provides ready-to-lead, five-minute Discipleship Moments with an assignment and a next step. The kits connect a brief teaching moment with further learning and practical application. Topics include new life in Christ, identity in Christ, God’s character, and walking in the Spirit.</p>
+      <h3>Where should I start with group discipleship?</h3>
+      <p>For a group of new believers, start with <a href={join("/categories/growth/adventure-living-jesus")}>The Adventure of Living with Jesus</a>. For a broader approach to helping people mature and make disciples, begin with Total Life Discipleship. Choose a lesson that fits your group, read the relevant Scripture together, and discuss one way to put it into practice during the week.</p>
+    </div>
+  </section>
+</div>
+<style>
+  section { padding: 2.5rem 1rem; scroll-margin-top: 7rem; }
+  section:nth-child(odd) { background-color: var(--color-surface-soft); }
+  section > div { max-width: 48rem; margin-inline: auto; }
+  h2, h3 { color: var(--color-structure); font-weight: 600; line-height: 1.3; }
+  h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.25rem; margin: 2rem 0 .75rem; }
+  p { color: var(--color-text-muted); line-height: 1.75; }
+  p + p { margin-top: 1rem; }
+  a { color: var(--color-action-warm); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { opacity: .8; }
+  @media (min-width: 768px) {
+    section { padding-block: 3.5rem; }
+    h2 { font-size: 1.875rem; }
+  }
+</style>

@@ -105,7 +105,7 @@ export const playlists: Playlist[] = [
     id: "total-life-discipleship-kingdom-perspective",
     title: "Total Life Discipleship - Kingdom Perspective",
     /* Same YouTube playlist as Core Principles — the split into two site
-       playlists is a JO EQUIP grouping, not two separate YouTube playlists. */
+       playlists is a JesusOnline Equip grouping, not two separate YouTube playlists. */
     playlistId: "PLyI_AdjR33H3yAO7F9M4tJoq9EwU7Afmc",
     videos: [
       { title: "Total Life Discipleship: Kingdom Maturity", videoId: yt("ysSDA-Aq_ck") },

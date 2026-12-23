@@ -40,7 +40,8 @@ const sections: Section[] = [
     ],
   },
 ];
-const headingId = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// Anchors keep their original "jo-equip" slug so existing links still work.
+const headingId = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace("jesusonline-equip", "jo-equip");
 const contents = [
   ...sections.map(s => ({ id: headingId(s.heading), label: s.heading })),
   ...content.filter(b => b.type === "h2").map(b => ({ id: headingId(b.text!), label: b.text! })),

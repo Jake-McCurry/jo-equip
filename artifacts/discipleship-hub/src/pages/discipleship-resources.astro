@@ -48,12 +48,13 @@ const headings = [
   "How Do Discipleship Resources Help Believers Grow in Faith?",
   "Discipleship Resources for Different Ministry Roles",
   "How to Choose the Right Discipleship Resources",
-  "Why Choose JO EQUIP Discipleship Resources?",
+  "Why Choose JesusOnline Equip Discipleship Resources?",
   "FAQs",
 ];
+// Anchors keep their original "jo-equip" slug so existing links still work.
 const contents = headings.map(label => ({
   label,
-  id: label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+  id: label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace("jesusonline-equip", "jo-equip"),
 }));
 ---
 <ResourceLanding

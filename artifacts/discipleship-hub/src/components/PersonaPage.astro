@@ -62,7 +62,7 @@ const join = (p: string) =>
 // Opt-in links leave the underlying paragraph/FAQ text unchanged.
 const introParagraphs = intro.map((p, index) =>
   linkIntroHome && index === 0
-    ? p.replace(/(<strong[^>]*>JO EQUIP<\/strong>)/, `<a href="${join("/")}" class="persona-inline-link" data-testid="link-persona-intro-home">$1</a>`)
+    ? p.replace(/(<strong[^>]*>JesusOnline Equip<\/strong>)/, `<a href="${join("/")}" class="persona-inline-link" data-testid="link-persona-intro-home">$1</a>`)
     : p
 );
 const faqAnswerParts = (answer: string, faqIndex: number) => {
@@ -304,8 +304,8 @@ const quickLinks = [
     <p class="text-[15px] md:text-base leading-relaxed mb-6" style="color:var(--color-text-muted);">
       Share the gospel with someone using one of these{" "}
       {linkLeadVideos ? (
-        <a href={join("/playlists")} class="persona-inline-link" data-testid="link-persona-lead-videos">JO EQUIP videos</a>
-      ) : "JO EQUIP videos"}. Many believers struggle
+        <a href={join("/playlists")} class="persona-inline-link" data-testid="link-persona-lead-videos">JesusOnline Equip videos</a>
+      ) : "JesusOnline Equip videos"}. Many believers struggle
       with finding the right words when sharing the good news. These clear, approximately
       10-minute videos explain the gospel and end with a prayer of salvation.
     </p>

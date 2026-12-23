@@ -191,7 +191,7 @@ export function exportStudyText(data: StudyData): string {
   const checked = validate(data);
   const reference = (row: ChapterRecord) => `${row.book} ${row.chapter} (${row.translation.toUpperCase()})`;
   const lines = [
-    "JO EQUIP — Saved Bible Study",
+    "JesusOnline Equip — Saved Bible Study",
     "For reading or printing. To restore your study, import the separate JSON backup.",
     "",
     "SAVED CHAPTERS",

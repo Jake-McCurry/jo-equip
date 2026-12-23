@@ -34,6 +34,8 @@ export interface SiteArticle {
   contentDate?: string;
   /** Main overview article that owns this supporting detail article. */
   parentArticleId?: string;
+  /** Shows a table of contents listing the h2 headings from this one onward. */
+  contentsFrom?: string;
   blocks: ArticleBlock[];
 }
 
@@ -62,8 +64,15 @@ for (const article of localArticles) {
   merged.set(`${article.subId}/${article.id}`, article);
 }
 
+/** Applies the current site brand to visible article text. Generated files keep
+ * their source wording, so this also covers articles that are rebuilt later. */
+const applySiteBrand = (article: SiteArticle): SiteArticle => ({
+  ...article,
+  blocks: JSON.parse(JSON.stringify(article.blocks).replace(/\bJO EQUIP\b/g, "JesusOnline Equip")),
+});
+
 export const siteArticles: SiteArticle[] = canonicalizeArticleLinks(
-  [...merged.values()].map(applyArticleEditorialLinks),
+  [...merged.values()].map(applyArticleEditorialLinks).map(applySiteBrand),
 );
 
 const byKey = new Map(siteArticles.map(a => [`${a.subId}/${a.id}`, a]));

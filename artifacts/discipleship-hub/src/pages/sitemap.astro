@@ -50,7 +50,7 @@ const AUDIENCE_SLUGS = ["pastors", "home-church-leaders", "chaplains", "missiona
 
 function labelFrom(src: string, slug: string): string {
   const m = src.match(/\btitle="([^"]+)"/);
-  const t = m?.[1]?.replace(/\s*[|·]\s*JO EQUIP\s*$/i, "").trim();
+  const t = m?.[1]?.replace(/\s*[|·]\s*JO EQUIP\s*$/i, "").replace(/\bJO EQUIP\b/g, "JesusOnline Equip").trim();
   return t && t.length <= 60 ? t : slug.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
 }
 
@@ -148,9 +148,9 @@ const totalLinks =
 >
   <section class="py-10 md:py-14 px-4" style="background-color:var(--color-surface-soft);">
     <div class="container mx-auto max-w-5xl">
-      <h1 class="text-3xl md:text-4xl font-semibold" style="color:var(--color-structure);">JO EQUIP Sitemap</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold" style="color:var(--color-structure);">JesusOnline Equip Sitemap</h1>
       <p class="mt-3 text-[15px] md:text-base" style="color:var(--color-muted-foreground);">
-        Every page on JO EQUIP — {totalLinks} in all — organized the way the site is organized.
+        Every page on JesusOnline Equip — {totalLinks} in all — organized the way the site is organized.
       </p>
     </div>
   </section>

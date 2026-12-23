@@ -32,5 +32,5 @@ export const faqResourceLinks = [
   { text: "sermon resources", href: "/sermon-helps" },
   { text: "gospel-sharing videos", href: "/categories/church/lead-them-to-christ" },
   { text: "discipleship resources", href: "/discipleship-resources" },
-  { text: "JO EQUIP", href: "/" },
+  { text: "JesusOnline Equip", href: "/" },
 ];

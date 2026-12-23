@@ -330,7 +330,7 @@ export const subTopics: SubTopic[] = [
     channelId: 'church',
     parentId: 'share-jesus',
     name: 'Lead Them to Christ',
-    description: 'Share the gospel with someone using one of these JO EQUIP videos.',
+    description: 'Share the gospel with someone using one of these JesusOnline Equip videos.',
     hideNumbers: true,
     items: [
       { number: 1, title: 'How to Use the "Jesus\u2019 Resurrection and You" Video to Share Christ', articleId: 'share-christ-jesus-resurrection-and-you', links: { video: 'https://jesusonline.com/receive-jesus/jesus-resurrection-and-you/' } },

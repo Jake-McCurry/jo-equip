@@ -71,7 +71,7 @@ const REGISTER_CTA: ArticleBlock = {
    list on several articles, so it's defined once and spread in. (It replaced
    the former "Free JesusOnline Watch → Learn → Live Resources" text pitch.) */
 const WLL: ArticleBlock[] = [
-  { type: "figure", src: "bgc2-3", alt: "The Toolkit for Engagement: JO EQUIP Resources — Watch (capture attention immediately), Learn (deepen your content), Live (drive lasting impact)." },
+  { type: "figure", src: "bgc2-3", alt: "The Toolkit for Engagement: JesusOnline Equip Resources — Watch (capture attention immediately), Learn (deepen your content), Live (drive lasting impact)." },
 ];
 
 export const bcgArticles: BcgArticle[] = [
@@ -154,9 +154,9 @@ export const bcgArticles: BcgArticle[] = [
 
       { type: "p", html: "JesusOnline Ministries is here to come alongside you. And there are no fees or hidden costs. What we offer is totally free." },
       { type: "p", html: "We provide high-quality, free media and discipleship resources created specifically to assist you in faithfully equipping the flock God has entrusted to you." },
-      { type: "figure", src: "bgc2-3", alt: "The Toolkit for Engagement: JO EQUIP Resources — Watch (capture attention immediately), Learn (deepen your content), Live (drive lasting impact)." },
+      { type: "figure", src: "bgc2-3", alt: "The Toolkit for Engagement: JesusOnline Equip Resources — Watch (capture attention immediately), Learn (deepen your content), Live (drive lasting impact)." },
 
-      { type: "p", html: '<strong>JO EQUIP</strong> is a free digital library of practical <a href="/pastors">discipleship tools for pastors</a> and disciple-makers — carefully organized into three mission-driven categories so you can find exactly what you need, when you need it.' },
+      { type: "p", html: '<strong>JesusOnline Equip</strong> is a free digital library of practical <a href="/pastors">discipleship tools for pastors</a> and disciple-makers — carefully organized into three mission-driven categories so you can find exactly what you need, when you need it.' },
       { type: "p", html: "JesusOnline offers free <em>Watch → Learn → Live</em> resources to strengthen engagement, depth, and retention in your ministry." },
 
       { type: "h3", text: "1. Watch" },
@@ -173,7 +173,7 @@ export const bcgArticles: BcgArticle[] = [
 
       { type: "h3", text: "A Simple 5-Step Process You Can Use This Sunday" },
       { type: "ol", items: [
-        "<strong>Select a Topic.</strong> Browse the JO EQUIP library and choose a topic that fits your upcoming message (from the Evidence, Growth, or Church categories).",
+        "<strong>Select a Topic.</strong> Browse the JesusOnline Equip library and choose a topic that fits your upcoming message (from the Evidence, Growth, or Church categories).",
         "<strong>Build Your Message.</strong> Use the article as your skeleton outline or rich resource material. Develop the key truths with your own illustrations, personal stories, pastoral insights, and relevant examples from your congregation. The content is biblical, trustworthy, and ready to save you hours of preparation.",
         "<strong>Capture Attention Immediately.</strong> Play the summary video at the very beginning of your message. It sets the emotional tone, gives people a clear preview of where you’re going, and draws in even distracted or first-time visitors.",
         "<strong>Deliver Your Teaching.</strong> Preach with freedom and confidence, knowing the core content is solid and well-researched.",
@@ -195,7 +195,7 @@ export const bcgArticles: BcgArticle[] = [
       { type: "p", html: "You can use our Bible study series or create your own using our materials." },
       { type: "h3", text: "A Simple 2-Step Process to Create a Bible Study" },
       { type: "ol", items: [
-        "<strong>Select a Bible study series.</strong> Bible study series are found on the JO EQUIP Growth category.",
+        "<strong>Select a Bible study series.</strong> Bible study series are found on the JesusOnline Equip Growth category.",
         "<strong>Develop new habits.</strong> We believe the main goal of Bible study is life transformation through practice. End each study by creating a simple action plan to apply the truths learned — then begin the next meeting by sharing how people put the plan into practice.",
       ]},
       { type: "p", html: "<strong>Optional: create your own Bible studies.</strong> The JesusOnline app library offers hundreds of articles and many article series. You’ll find some of them useful as the basis for a Bible study, and you can turn any article into a stand-alone study." },
@@ -237,9 +237,9 @@ export const bcgArticles: BcgArticle[] = [
         "Survey of the Bible and Bible training curriculum",
       ]},
       { type: "p", html: "Great for leadership training, outreach planning, and developing a disciple-making culture." },
-      { type: "p", html: "All of these resources are high-quality and designed with small-church realities in mind. Whether you’re preparing a sermon, equipping leaders, discipling new believers, or reaching your community, JO EQUIP and the JesusOnline app are here to lighten your load and multiply your impact — without adding to your budget or administrative burden." },
+      { type: "p", html: "All of these resources are high-quality and designed with small-church realities in mind. Whether you’re preparing a sermon, equipping leaders, discipling new believers, or reaching your community, JesusOnline Equip and the JesusOnline app are here to lighten your load and multiply your impact — without adding to your budget or administrative burden." },
       { type: "p", html: "You focus on what only you can do as the shepherd of your flock. Let us help equip the saints for the work of ministry." },
-      { type: "p", html: 'Ready to get started? Visit <a href="/">JO EQUIP</a> today and explore the categories.' },
+      { type: "p", html: 'Ready to get started? Visit <a href="/">JesusOnline Equip</a> today and explore the categories.' },
       REGISTER_CTA,
       { type: "figure", src: "bgc2-7", alt: "Closing illustration — partnering together to build Christ’s kingdom." },
     ],
@@ -773,8 +773,8 @@ export const bcgArticles: BcgArticle[] = [
       ...WLL,
       { type: "h3", text: "Transformational Teaching Resources" },
       { type: "ul", items: [
-        '<a href="/categories/growth">JO EQUIP Grow resources</a>',
-        '<a href="/playlists">JO EQUIP playlists</a>',
+        '<a href="/categories/growth">JesusOnline Equip Grow resources</a>',
+        '<a href="/playlists">JesusOnline Equip playlists</a>',
       ]},
 
       REGISTER_CTA,
@@ -798,7 +798,7 @@ export const bcgArticles: BcgArticle[] = [
       { type: "p", html: "A church’s Unique Value Proposition (UVP) is the distinctive combination of biblical truth, spiritual experience, and practical ministry that sets it apart in its community. It answers the heartfelt question: <em>Why would someone choose this church family over others nearby?</em> More than marketing language, programs, or doctrinal statements, a faithful UVP flows from prayerful discernment of God’s calling, reflects the living reality of Christ among His people, and equips believers to invite others with authentic joy." },
       { type: "figure", src: "bgc12s2-3", alt: "Defining your Unique Value Proposition (UVP) — the distinctive intersection of biblical truth, spiritual experience, and practical ministry that sets a church apart in its community." },
       { type: "p", html: "Members are naturally most eager to share something when it is uniquely beneficial — something others cannot readily find elsewhere. This uniqueness, whether actual or perceived, is one of the strongest motivators for joyful invitation. What does your church offer that truly cannot be said about other congregations nearby?" },
-      { type: "p", html: "Through the resources of JO EQUIP, your church can cultivate a compelling UVP:" },
+      { type: "p", html: "Through the resources of JesusOnline Equip, your church can cultivate a compelling UVP:" },
       { type: "ul", items: [
         'You can become known as a <a href="/categories/church/become-growing-church/a-hope-filled-church">hope-filled church</a>, making hope a hallmark of your identity and a beacon of gospel assurance in a despairing world.',
         'You can be known as a <a href="/categories/church/become-growing-church/a-transformational-teaching-church">transformational, teaching church</a>, utilizing inspiring media and the JO App for sermon follow-up and ongoing discipleship — an integrated approach rare among local congregations.',
@@ -816,19 +816,19 @@ export const bcgArticles: BcgArticle[] = [
       { type: "p", html: "When church members personally experience the transformational benefits offered in the Become a Growing Church resources, they will be excited to tell others. Through practical, biblically grounded teachings on identity in Christ, Spirit-led fellowship, purposeful discipleship, and authentic community, they discover renewed hope, clarity of calling, and the joy of belonging to God’s family. As these realities reshape their daily lives and shared life together, a natural desire emerges: they long for others to encounter the same life-changing grace." },
       { type: "p", html: "In such a church, inviting others becomes an overflow of love rather than an assigned task. It echoes the early church, devoted to teaching, fellowship, breaking bread, and prayer, so that “the Lord added to their number day by day those who were being saved” (Acts 2:42–47)." },
       { type: "p", html: "As you reflect on your church’s life together, ask the Lord to cultivate an environment so vibrant with His presence — nourished by these equipping resources and marked by distinctive excellence — that your members naturally become inviters. May every gathering be marked by such evident love, truth, and joy in Christ that those who come encounter not merely a service, but the living God who changes lives forever. In this way, your church becomes not only welcoming, but truly inviting — a beacon that draws others into the abundant life found in Jesus." },
-      { type: "figure", src: "bgc12s2-7", alt: "Healthy internal identity creates natural outward invitation — a compelling UVP and JO EQUIP resources cultivate a thriving community, generate joyful member confidence, and result in natural, eager invitations." },
+      { type: "figure", src: "bgc12s2-7", alt: "Healthy internal identity creates natural outward invitation — a compelling UVP and JesusOnline Equip resources cultivate a thriving community, generate joyful member confidence, and result in natural, eager invitations." },
 
       { type: "h2", text: "Practical Tools and Ways for Church Members to Invite Others" },
-      { type: "p", html: "Every pastor and church leader longs to see members naturally inviting others into the life of the church, not out of obligation, but from hearts overflowing with gratitude for what God is doing. As believers experience the transformative power of a hope-filled, Spirit-dependent community nourished by resources like the Become a Growing Church series and JO EQUIP, they become eager to share this grace with friends, neighbors, coworkers, and family. The invitation flows best when it arises from personal testimony and is supported by simple, effective tools." },
+      { type: "p", html: "Every pastor and church leader longs to see members naturally inviting others into the life of the church, not out of obligation, but from hearts overflowing with gratitude for what God is doing. As believers experience the transformative power of a hope-filled, Spirit-dependent community nourished by resources like the Become a Growing Church series and JesusOnline Equip, they become eager to share this grace with friends, neighbors, coworkers, and family. The invitation flows best when it arises from personal testimony and is supported by simple, effective tools." },
       { type: "p", html: "Here are practical ways members can extend warm, authentic invitations, rooted in prayerful dependence on the Holy Spirit and the unique value your church offers:" },
 
       { type: "h3", text: "1. Share Personal Testimonies of Transformation" },
       { type: "ul", items: [
         "Encourage members to speak naturally about how God has renewed their hope, clarified their identity in Christ, or strengthened their walk through the church’s discipleship. A simple story — “I’ve found renewed purpose through the teachings on who I am in Christ” — often opens doors more powerfully than any program.",
-        "Tie it to JO EQUIP resources: “The JO App has helped me grow daily in God’s Word — would you like to check it out with me?”",
+        "Tie it to JesusOnline Equip resources: “The JO App has helped me grow daily in God’s Word — would you like to check it out with me?”",
       ]},
 
-      { type: "h3", text: "2. Use Ready-to-Share Digital Tools from JO EQUIP and the JO App" },
+      { type: "h3", text: "2. Use Ready-to-Share Digital Tools from JesusOnline Equip and the JO App" },
       { type: "ul", items: [
         "<strong>JO App:</strong> Members can invite others to download the free app (available on iOS and Android), which offers the NET Bible, daily devotions, interactive studies, worship resources, and Total Life Discipleship tools. It serves as an excellent “next step” for seekers exploring the claims of Christ or believers pursuing deeper growth.",
         "Share links to specific JO App articles or sermon follow-up content via text, email, or social media. The app’s prayer community and evidence-based “Facts for Faith” sections are particularly inviting for those with questions.",
@@ -847,7 +847,7 @@ export const bcgArticles: BcgArticle[] = [
         "Highlight your church’s distinctive strengths — hope-filled identity in Christ, Spirit-led fellowship, or intentional discipleship — so the invitation feels personal and compelling.",
         "Follow through with hospitality: assign greeters, prepare newcomer packets, and ensure follow-up contact that reflects God’s welcoming love.",
       ]},
-      { type: "figure", src: "bgc12s2-8", alt: "Equipping members across the entire invitation spectrum — spontaneous to structured, analog/relational (personal testimonies, relational and event-based invitations) to digital/equipped (social media outreach, ready-to-share tools from JO EQUIP and the JO App)." },
+      { type: "figure", src: "bgc12s2-8", alt: "Equipping members across the entire invitation spectrum — spontaneous to structured, analog/relational (personal testimonies, relational and event-based invitations) to digital/equipped (social media outreach, ready-to-share tools from JesusOnline Equip and the JO App)." },
 
       { type: "h3", text: "5. Prayerful Preparation and Equipping" },
       { type: "ul", items: [
@@ -1039,8 +1039,8 @@ export const bcgArticles: BcgArticle[] = [
       ...WLL,
       { type: "h3", text: "Transformational Teaching Resources" },
       { type: "ul", items: [
-        '<a href="/categories/growth">JO EQUIP Grow resources</a>',
-        '<a href="/playlists">JO EQUIP playlists</a>',
+        '<a href="/categories/growth">JesusOnline Equip Grow resources</a>',
+        '<a href="/playlists">JesusOnline Equip playlists</a>',
       ]},
 
       REGISTER_CTA,
@@ -1184,7 +1184,7 @@ export const bcgArticles: BcgArticle[] = [
         "Talk briefly about what it means that Jesus has entered their life. Affirm that they now belong to Christ and have begun a new life of meaning, purpose, and relationship with God.",
         "Introduce them to practical next steps available through JesusOnline Ministries. Encourage them to download the free JO App (available on the App Store and Google Play). The app serves as a personal discipleship companion, providing the NET Bible, daily devotionals, prayer tools, and foundational growth resources they can begin using immediately.",
         "Point them especially to <em>The Adventure of Living with Jesus</em>, a free basic discipleship resource designed specifically for new believers. It is available both as a downloadable PDF and within the JO App under the Books section. This simple curriculum walks through essential truths of new life in Christ—including their new identity, the gift of the Holy Spirit, growing in faith, reading Scripture, prayer, belonging to God’s family, and walking in obedience. It can be completed at their own pace or with gentle guidance.",
-        "Additional free resources on JO EQUIP (equip.jesusonline.com) further support early growth, such as materials on Your New Identity in Christ and Walking in the Spirit.",
+        "Additional free resources on JesusOnline Equip (equip.jesusonline.com) further support early growth, such as materials on Your New Identity in Christ and Walking in the Spirit.",
         "Emphasize the importance of connecting with a Bible-believing church where they can be nurtured in community, worship, and ongoing discipleship.",
         "Arrange practical next steps together—such as texting or meeting again, helping them download the JO App, beginning the first lesson of <em>The Adventure of Living with Jesus</em>, and introducing them to a pastor or mature believer who can walk with them in the days ahead.",
       ] },
@@ -1225,7 +1225,7 @@ export const bcgArticles: BcgArticle[] = [
         "Talk briefly about what it means that Jesus has entered their life. Affirm that they now belong to Christ and have begun a new life of meaning, purpose, and relationship with God.",
         "Introduce them to practical next steps available through JesusOnline Ministries. Encourage them to download the free JO App (available on the App Store and Google Play). The app serves as a personal discipleship companion, providing the NET Bible, daily devotionals, prayer tools, and foundational growth resources they can begin using immediately.",
         "Point them especially to <em>The Adventure of Living with Jesus</em>, a free basic discipleship resource designed specifically for new believers. It is available both as a downloadable PDF and within the JO App under the Books section. This simple curriculum walks through essential truths of new life in Christ—including their new identity, the gift of the Holy Spirit, growing in faith, reading Scripture, prayer, belonging to God’s family, and walking in obedience. It can be completed at their own pace or with gentle guidance.",
-        "Additional free resources on JO EQUIP (equip.jesusonline.com) further support early growth, such as materials on Your New Identity in Christ and Walking in the Spirit.",
+        "Additional free resources on JesusOnline Equip (equip.jesusonline.com) further support early growth, such as materials on Your New Identity in Christ and Walking in the Spirit.",
         "Emphasize the importance of connecting with a Bible-believing church where they can be nurtured in community, worship, and ongoing discipleship.",
         "Arrange practical next steps together—such as texting or meeting again, helping them download the JO App, beginning the first lesson of <em>The Adventure of Living with Jesus</em>, and introducing them to a pastor or mature believer who can walk with them in the days ahead.",
       ] },
@@ -1257,7 +1257,7 @@ export const bcgArticles: BcgArticle[] = [
         "Talk briefly about what it means that Jesus has entered their life. Affirm that they now belong to Christ and have begun a new life of meaning, purpose, and relationship with God.",
         "Introduce them to practical next steps available through JesusOnline Ministries. Encourage them to download the free JO App (available on the App Store and Google Play). The app serves as a personal discipleship companion, providing the NET Bible, daily devotionals, prayer tools, and foundational growth resources they can begin using immediately.",
         "Point them especially to <em>The Adventure of Living with Jesus</em>, a free basic discipleship resource designed specifically for new believers. It is available both as a downloadable PDF and within the JO App under the Books section. This simple curriculum walks through essential truths of new life in Christ—including their new identity, the gift of the Holy Spirit, growing in faith, reading Scripture, prayer, belonging to God’s family, and walking in obedience. It can be completed at their own pace or with gentle guidance.",
-        "Additional free resources on JO EQUIP (equip.jesusonline.com) further support early growth, such as materials on Your New Identity in Christ and Walking in the Spirit.",
+        "Additional free resources on JesusOnline Equip (equip.jesusonline.com) further support early growth, such as materials on Your New Identity in Christ and Walking in the Spirit.",
         "Emphasize the importance of connecting with a Bible-believing church where they can be nurtured in community, worship, and ongoing discipleship.",
         "Arrange practical next steps together—such as texting or meeting again, helping them download the JO App, beginning the first lesson of <em>The Adventure of Living with Jesus</em>, and introducing them to a pastor or mature believer who can walk with them in the days ahead.",
       ] },

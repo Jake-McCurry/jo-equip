@@ -195,14 +195,15 @@ const isSurveyLesson = !!site && channel.id === "church" && (sub.id === "survey-
 /* Approved web reformat — Waiting on God devotional; source JSON/PDF untouched. */
 const isWaitingOnGod = !!site && channel.id === "growth" && sub.id === "waiting-on-god";
 const isEvangelismIntro = channel.id === "church" && sub.id === "understanding-evangelism" && article.id === "what-is-evangelism";
-const evangelismHeadingId = (text: string) => `evangelism-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+// Anchors keep their original "jo-equip" slug so existing links still work.
+const evangelismHeadingId = (text: string) => `evangelism-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").replace("jesusonline-equip", "jo-equip")}`;
 const evangelismContents = isEvangelismIntro ? article.blocks.filter((b): b is Extract<ArticleBlock, { type: "h2" }> => b.type === "h2").map(b => ({ id: evangelismHeadingId(b.text), label: b.text })) : [];
 const toolsHeadingId = (text: string) => `bible-tools-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 const toolsContents = isBibleStudyTools ? [
   ...article.blocks.filter((block): block is Extract<ArticleBlock, { type: "h2" }> => block.type === "h2")
     .map(block => ({ id: toolsHeadingId(block.text), label: block.text })),
   { id: "bible-tools-ministry-needs", label: "Bible Study Tools for Different Ministry Needs" },
-  { id: "bible-tools-benefits", label: "Why Consider Free Online Bible Study Tools from JO EQUIP?" },
+  { id: "bible-tools-benefits", label: "Why Consider Free Online Bible Study Tools from JesusOnline Equip?" },
   { id: "bible-tools-faqs", label: "FAQs" },
 ] : [];
 const articleHeadingId = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -308,7 +309,7 @@ const heroTitle = splitTitle(article.title);
             Video produced and owned by <strong>BibleProject</strong>, embedded from their official
             YouTube channel. Explore more at{" "}
             <a href="https://bibleproject.com" target="_blank" rel="noopener noreferrer">BibleProject.com</a>.
-            BibleProject is not affiliated with JO&nbsp;EQUIP.
+            BibleProject is not affiliated with JesusOnline&nbsp;Equip.
           </p>
         )}
       </div>

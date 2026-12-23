@@ -29,7 +29,7 @@ export function BackupPanel({ study, onPersist }: Props) {
       const text = await file.text();
       setPending({ name: file.name, data: parseBackup(text) });
     } catch (err) {
-      setError(`${file.name} could not be imported: ${errMsg(err, "it is not a valid JO EQUIP JSON backup.")} Only the JSON backup can be imported; the TXT file is for reading.`);
+      setError(`${file.name} could not be imported: ${errMsg(err, "it is not a valid JesusOnline Equip JSON backup.")} Only the JSON backup can be imported; the TXT file is for reading.`);
     }
   };
 
@@ -57,7 +57,7 @@ export function BackupPanel({ study, onPersist }: Props) {
     <section aria-labelledby="br-backup" className="br-card p-5">
       <h2 id="br-backup" className="text-lg">Backup and restore</h2>
       <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
-        Your study is saved only in this browser on this device. It is not sent to JO EQUIP, and clearing site data or switching devices will lose it. Download a backup regularly.
+        Your study is saved only in this browser on this device. It is not sent to JesusOnline Equip, and clearing site data or switching devices will lose it. Download a backup regularly.
       </p>
       <div className="mt-3 space-y-2">
         <button type="button" onClick={() => exportFile("json")} className="br-btn-outline w-full"><FileJson size={16} /> Download JSON backup (importable)</button>
